@@ -364,10 +364,11 @@
     const BASE_COURSES = ['Statics', 'Thermo', 'Diff EQ', 'Python'];
     const MODE_FILTERS = ['Stale 4/5', 'Bug Shield', 'Typology'];
     let FILTERS = ['All', ...BASE_COURSES, ...MODE_FILTERS];
-    const STORAGE_KEY = 'dym_walk_state_v1';
+    const STORAGE_KEY = 'dym_walk_state_v2';
 
     let deck = [];
     let activeFilter = 'All';
+    let sessions = {};
     let queue = [];
     let idx = 0;
     let revealed = false;
@@ -412,12 +413,15 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        activeFilter,
+      sessions[activeFilter] = {
         idx,
         isRetry,
         queueIds: queue.map(c => c.id),
         results
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        activeFilter,
+        sessions
       }));
     }
 
@@ -425,6 +429,28 @@
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
       } catch { return null; }
+    }
+
+    function restoreFilterSession(f) {
+      activeFilter = f;
+      revealed = false;
+      const s = sessions[f];
+      if (s) {
+        isRetry = Boolean(s.isRetry);
+        results = Array.isArray(s.results) ? s.results : [];
+        if (isRetry && Array.isArray(s.queueIds)) {
+          const idSet = new Set(s.queueIds);
+          queue = deck.filter(c => idSet.has(c.id));
+        } else {
+          buildQueue();
+        }
+        idx = Math.min(s.idx || 0, queue.length);
+      } else {
+        idx = 0;
+        isRetry = false;
+        results = [];
+        buildQueue();
+      }
     }
 
     function buildFilters() {
@@ -445,12 +471,8 @@
         btn.className = 'chip' + (f === activeFilter ? ' active' : '');
         btn.textContent = f;
         btn.onclick = () => {
-          activeFilter = f;
-          idx = 0;
-          isRetry = false;
-          results = [];
-          revealed = false;
-          buildQueue();
+          saveState();
+          restoreFilterSession(f);
           saveState();
           renderFilters();
           renderCard();
@@ -564,10 +586,21 @@
       }
     }
 
+    function getAllResults() {
+      const seen = new Map();
+      Object.values(sessions).forEach(s => {
+        (s.results || []).forEach(r => {
+          seen.set(r.id, r);
+        });
+      });
+      return [...seen.values()];
+    }
+
     function buildHandoffText() {
       const date = new Date().toISOString().slice(0, 10);
-      const lines = [`DymWalk Session (${date}) — Filter: ${activeFilter}`];
-      results.forEach(r => {
+      const all = getAllResults();
+      const lines = [`DymWalk Session (${date}) — ${all.length} cards`];
+      all.forEach(r => {
         const initTag = scoreTag(r.score);
         const status = r.retryScore ? `${initTag} -> RETRIED: ${scoreTag(r.retryScore)}` : initTag;
         lines.push(`- [${status}] ${r.course} | ${r.id}`);
@@ -576,7 +609,9 @@
     }
 
     async function copyLog() {
-      if (!results.length) {
+      saveState();
+      const all = getAllResults();
+      if (!all.length) {
         alert('No graded cards yet in this session.');
         return;
       }
@@ -632,19 +667,12 @@
       deck = await res.json();
       buildFilters();
       const saved = loadState();
-      if (saved && saved.activeFilter && FILTERS.includes(saved.activeFilter)) {
-        activeFilter = saved.activeFilter;
-        isRetry = Boolean(saved.isRetry);
-        results = saved.results || [];
-        if (isRetry && Array.isArray(saved.queueIds)) {
-          const idSet = new Set(saved.queueIds);
-          queue = deck.filter(c => idSet.has(c.id));
-        } else {
-          buildQueue();
-        }
-        idx = Math.min(saved.idx || 0, queue.length);
+      if (saved && saved.sessions) {
+        sessions = saved.sessions;
+        const startFilter = (saved.activeFilter && FILTERS.includes(saved.activeFilter)) ? saved.activeFilter : 'All';
+        restoreFilterSession(startFilter);
       } else {
-        buildQueue();
+        restoreFilterSession('All');
       }
       renderFilters();
       renderCard();
