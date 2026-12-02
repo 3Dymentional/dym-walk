@@ -555,10 +555,10 @@
       els.sumShaky.textContent = results.filter(r => r.score === 3).length;
       els.sumMiss.textContent = results.filter(r => r.score === 1).length;
 
-      const unresolvedMissed = results.filter(r => r.score === 1 && r.retryScore !== 4);
+      const unresolvedMissed = results.filter(r => r.score < 4 && r.retryScore !== 4);
       if (unresolvedMissed.length > 0) {
         els.retryMissedBtn.classList.remove('hidden');
-        els.retryMissedBtn.textContent = `Retry Missed (${unresolvedMissed.length})`;
+        els.retryMissedBtn.textContent = `Retry Missed / Shaky (${unresolvedMissed.length})`;
       } else {
         els.retryMissedBtn.classList.add('hidden');
       }
@@ -607,7 +607,7 @@
       idx = 0; isRetry = false; results = []; buildQueue(); saveState(); renderCard();
     };
     els.retryMissedBtn.onclick = () => {
-      const missedIds = new Set(results.filter(r => r.score === 1 && r.retryScore !== 4).map(r => r.id));
+      const missedIds = new Set(results.filter(r => r.score < 4 && r.retryScore !== 4).map(r => r.id));
       if (missedIds.size === 0) return;
       queue = deck.filter(c => missedIds.has(c.id));
       idx = 0;
