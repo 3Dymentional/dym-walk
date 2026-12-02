@@ -350,8 +350,9 @@
         <div class="stat-box"><div class="num" id="sumShaky" style="color:var(--amber)">0</div><div class="lbl">Shaky (3)</div></div>
         <div class="stat-box"><div class="num" id="sumMiss" style="color:var(--red)">0</div><div class="lbl">Missed (1)</div></div>
       </div>
-      <button class="btn-primary" id="copySummaryBtn">Copy Handoff Log for Antigravity</button>
-      <button class="btn-secondary" id="restartBtn">Drill Again / Missed Only</button>
+      <button class="btn-primary" id="retryMissedBtn">Retry Missed</button>
+      <button class="btn-secondary" id="copySummaryBtn">Copy Handoff Log for Antigravity</button>
+      <button class="btn-secondary" id="restartBtn">Start Fresh</button>
     </section>
 
     <div class="actions" id="actionBar">
@@ -360,7 +361,8 @@
   </div>
 
   <script>
-    const FILTERS = ['All', 'Stale 4/5', 'Bug Shield', 'Typology', 'Statics', 'Thermo', 'Diff EQ'];
+    const MODE_FILTERS = ['Stale 4/5', 'Bug Shield', 'Typology'];
+    let FILTERS = ['All', ...MODE_FILTERS];
     const STORAGE_KEY = 'dym_walk_state_v1';
 
     let deck = [];
@@ -368,6 +370,7 @@
     let queue = [];
     let idx = 0;
     let revealed = false;
+    let isRetry = false;
     let results = [];
 
     const els = {
@@ -391,6 +394,7 @@
       exportBtn: document.getElementById('exportBtn'),
       resetBtn: document.getElementById('resetBtn'),
       copySummaryBtn: document.getElementById('copySummaryBtn'),
+      retryMissedBtn: document.getElementById('retryMissedBtn'),
       restartBtn: document.getElementById('restartBtn')
     };
 
@@ -407,7 +411,13 @@
     }
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeFilter, idx, results }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        activeFilter,
+        idx,
+        isRetry,
+        queueIds: queue.map(c => c.id),
+        results
+      }));
     }
 
     function loadState() {
@@ -416,13 +426,15 @@
       } catch { return null; }
     }
 
+    function buildFilters() {
+      const courses = [...new Set(deck.map(c => c.course).filter(Boolean))];
+      const modes = [...new Set(deck.map(c => c.mode).filter(Boolean))];
+      FILTERS = ['All', ...courses, ...modes.filter(m => !courses.includes(m))];
+    }
+
     function buildQueue() {
       if (activeFilter === 'All') queue = [...deck];
-      else if (['Statics', 'Thermo', 'Diff EQ'].includes(activeFilter)) {
-        queue = deck.filter(c => c.course === activeFilter);
-      } else {
-        queue = deck.filter(c => c.mode === activeFilter);
-      }
+      else queue = deck.filter(c => c.course === activeFilter || c.mode === activeFilter);
     }
 
     function renderFilters() {
@@ -434,6 +446,7 @@
         btn.onclick = () => {
           activeFilter = f;
           idx = 0;
+          isRetry = false;
           results = [];
           revealed = false;
           buildQueue();
@@ -468,6 +481,7 @@
       els.progressText.textContent = `${idx + 1} / ${total}`;
 
       els.cardMeta.innerHTML = `
+        ${isRetry ? `<span class="badge" style="background:rgba(239,68,68,0.2);color:#fca5a5;">RETRY</span>` : ''}
         <span class="badge badge-course">${c.course}</span>
         <span class="badge badge-mode">${c.mode}</span>
         ${c.due ? `<span class="badge badge-due">${c.due}</span>` : ''}
@@ -511,10 +525,22 @@
 
     function grade(score) {
       const c = queue[idx];
-      results.push({ id: c.id, course: c.course, mode: c.mode, score, ts: new Date().toISOString() });
+      if (isRetry) {
+        const entry = results.find(r => r.id === c.id);
+        if (entry) {
+          entry.retryScore = score;
+          entry.retryTs = new Date().toISOString();
+        }
+      } else {
+        results.push({ id: c.id, course: c.course, mode: c.mode, score, ts: new Date().toISOString() });
+      }
       idx++;
       saveState();
       renderCard();
+    }
+
+    function scoreTag(score) {
+      return score === 4 ? 'COLD(4)' : score === 3 ? 'SHAKY(3)' : 'MISSED(1)';
     }
 
     function showSummary() {
@@ -527,14 +553,23 @@
       els.sumCold.textContent = results.filter(r => r.score === 4).length;
       els.sumShaky.textContent = results.filter(r => r.score === 3).length;
       els.sumMiss.textContent = results.filter(r => r.score === 1).length;
+
+      const unresolvedMissed = results.filter(r => r.score === 1 && r.retryScore !== 4);
+      if (unresolvedMissed.length > 0) {
+        els.retryMissedBtn.classList.remove('hidden');
+        els.retryMissedBtn.textContent = `Retry Missed (${unresolvedMissed.length})`;
+      } else {
+        els.retryMissedBtn.classList.add('hidden');
+      }
     }
 
     function buildHandoffText() {
       const date = new Date().toISOString().slice(0, 10);
       const lines = [`DymWalk Session (${date}) — Filter: ${activeFilter}`];
       results.forEach(r => {
-        const tag = r.score === 4 ? 'COLD(4)' : r.score === 3 ? 'SHAKY(3)' : 'MISSED(1)';
-        lines.push(`- [${tag}] ${r.course} | ${r.id}`);
+        const initTag = scoreTag(r.score);
+        const status = r.retryScore ? `${initTag} -> RETRIED: ${scoreTag(r.retryScore)}` : initTag;
+        lines.push(`- [${status}] ${r.course} | ${r.id}`);
       });
       return lines.join('\n');
     }
@@ -568,12 +603,24 @@
     els.exportBtn.onclick = copyLog;
     els.copySummaryBtn.onclick = copyLog;
     els.resetBtn.onclick = () => {
-      idx = 0; results = []; saveState(); renderCard();
+      idx = 0; isRetry = false; results = []; buildQueue(); saveState(); renderCard();
+    };
+    els.retryMissedBtn.onclick = () => {
+      const missedIds = new Set(results.filter(r => r.score === 1 && r.retryScore !== 4).map(r => r.id));
+      if (missedIds.size === 0) return;
+      queue = deck.filter(c => missedIds.has(c.id));
+      idx = 0;
+      isRetry = true;
+      saveState();
+      renderCard();
     };
     els.restartBtn.onclick = () => {
-      const missedIds = new Set(results.filter(r => r.score < 4).map(r => r.id));
-      if (missedIds.size > 0) queue = queue.filter(c => missedIds.has(c.id));
-      idx = 0; results = []; saveState(); renderCard();
+      buildQueue();
+      idx = 0;
+      isRetry = false;
+      results = [];
+      saveState();
+      renderCard();
     };
 
     async function init() {
@@ -582,11 +629,18 @@
       }
       const res = await fetch('./deck.json');
       deck = await res.json();
+      buildFilters();
       const saved = loadState();
       if (saved && saved.activeFilter && FILTERS.includes(saved.activeFilter)) {
         activeFilter = saved.activeFilter;
+        isRetry = Boolean(saved.isRetry);
         results = saved.results || [];
-        buildQueue();
+        if (isRetry && Array.isArray(saved.queueIds)) {
+          const idSet = new Set(saved.queueIds);
+          queue = deck.filter(c => idSet.has(c.id));
+        } else {
+          buildQueue();
+        }
         idx = Math.min(saved.idx || 0, queue.length);
       } else {
         buildQueue();

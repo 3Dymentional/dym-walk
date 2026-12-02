@@ -107,5 +107,677 @@
     "q": "When a problem says 'reversible and adiabatic' turbine or compressor, what is the exact thermodynamic shortcut, and what is $\\eta_{\\text{isen}}$?",
     "a": "Reversible + adiabatic $\\implies S_{\\text{gen}} = 0, \\dot{Q} = 0 \\implies s_2 = s_1$ (<strong>Isentropic</strong>).<br>Find $s_1$ at inlet, set $s_{2s} = s_1$ at $P_2$ to get $h_{2s}$.<br><strong>Turbine:</strong> $\\eta_T = \\frac{h_1 - h_2}{h_1 - h_{2s}} < 1$. <strong>Compressor/Pump:</strong> $\\eta_C = \\frac{h_{2s} - h_1}{h_2 - h_1} < 1$.",
     "shield": "Actual work is LESS than ideal for a turbine, and GREATER than ideal for a compressor/pump ($\\eta$ always $< 1$)."
+  },
+  {
+    "id": "python.python_basics_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "PythonBasics",
+    "q": "In Python, what is the difference between <code>/</code> and <code>//</code>?",
+    "a": "<code>/</code> performs true (float) division; <code>//</code> performs floor integer division (rounding toward $-\\infty$)."
+  },
+  {
+    "id": "python.python_basics_02",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "PythonBasics",
+    "q": "What does <code>-7 // 2</code> evaluate to in Python, and why?",
+    "a": "<code>-4</code> — <code>//</code> floors toward $-\\infty$ (not zero), and $\\lfloor -3.5 \\rfloor = -4$."
+  },
+  {
+    "id": "python.python_basics_03",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "PythonBasics",
+    "q": "What value does <code>'a' and 0 or 'ok'</code> return?",
+    "a": "<code>'ok'</code> — short-circuit <code>and</code>/<code>or</code> return the deciding operand itself, not a <code>bool</code>."
+  },
+  {
+    "id": "python.python_basics_04",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "PythonBasics",
+    "q": "Which core built-in values are falsy in Python?",
+    "a": "<code>False</code>, <code>None</code>, zero (<code>0</code>, <code>0.0</code>), and empty containers (<code>''</code>, <code>[]</code>, <code>()</code>, <code>{}</code>, <code>set()</code>)."
+  },
+  {
+    "id": "python.python_basics_05",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "PythonBasics",
+    "q": "What is the difference between <code>==</code> and <code>is</code>?",
+    "a": "<code>==</code> tests value equality; <code>is</code> tests object identity (whether two references point to the exact same object in memory)."
+  },
+  {
+    "id": "python.python_basics_06",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "PythonBasics",
+    "q": "Why should you write <code>x is None</code> instead of <code>x == None</code>?",
+    "a": "<code>None</code> is a singleton object, and custom classes can override <code>==</code>, whereas <code>is</code> guarantees an identity check."
+  },
+  {
+    "id": "python.python_basics_07",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "PythonBasics",
+    "q": "What happens at runtime if you pass an <code>int</code> to a parameter annotated <code>x: str</code>?",
+    "a": "Nothing by itself — Python ignores type annotations at runtime; they only document intent for humans and static checkers."
+  },
+  {
+    "id": "python.scope_and_functions_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ScopeAndFunctions",
+    "q": "What does Python's <code>LEGB</code> name lookup order stand for?",
+    "a": "Local → Enclosing (outer function) → Global (module) → Built-in."
+  },
+  {
+    "id": "python.scope_and_functions_02",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "ScopeAndFunctions",
+    "q": "When does Python raise <code>UnboundLocalError</code> inside a function?",
+    "a": "When a function assigns to a variable name (making it local across the whole function body) but tries to read it before that local assignment executes."
+  },
+  {
+    "id": "python.scope_and_functions_03",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ScopeAndFunctions",
+    "q": "What is the difference between evaluating <code>foo</code> and calling <code>foo()</code>?",
+    "a": "<code>foo</code> evaluates to the function object itself (a value you can pass or assign); <code>foo()</code> invokes the function and evaluates to its return value."
+  },
+  {
+    "id": "python.scope_and_functions_04",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ScopeAndFunctions",
+    "q": "What does a Python function return if execution reaches the end without a <code>return</code> statement?",
+    "a": "<code>None</code>."
+  },
+  {
+    "id": "python.scope_and_functions_05",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "ScopeAndFunctions",
+    "q": "Why is a mutable default parameter like <code>def add(x, xs=[]):</code> dangerous?",
+    "a": "Default argument objects are created once when <code>def</code> runs, so every call that omits <code>xs</code> shares and mutates the same list."
+  },
+  {
+    "id": "python.scope_and_functions_06",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ScopeAndFunctions",
+    "q": "What does <code>if __name__ == '__main__':</code> check?",
+    "a": "Whether the module is being run directly as the main script (<code>True</code>) rather than imported by another module (<code>False</code>)."
+  },
+  {
+    "id": "python.scope_and_functions_07",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "ScopeAndFunctions",
+    "q": "Why put executable script code inside <code>if __name__ == '__main__':</code>?",
+    "a": "So importing the module to reuse or unit-test its functions does not trigger top-level side effects like I/O or infinite loops."
+  },
+  {
+    "id": "python.mutability_and2_dlists_01",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "MutabilityAnd2DLists",
+    "q": "Why is <code>grid = [[0] * 3] * 2</code> a bug for creating a 2D list?",
+    "a": "<code>* 2</code> copies the reference to the same inner list twice, so mutating <code>grid[0][1]</code> also mutates <code>grid[1][1]</code>."
+  },
+  {
+    "id": "python.mutability_and2_dlists_02",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "MutabilityAnd2DLists",
+    "q": "How do you safely create a <code>rows × cols</code> 2D list of zeros with independent rows?",
+    "a": "Use a comprehension or loop that builds a fresh inner list per row: <code>[[0] * cols for _ in range(rows)]</code>."
+  },
+  {
+    "id": "python.mutability_and2_dlists_03",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "MutabilityAnd2DLists",
+    "q": "When should you choose a <code>tuple</code> over a <code>list</code> (Thornton's rule)?",
+    "a": "Use a <code>tuple</code> for fixed-size, heterogeneous records (e.g., an <code>(x, y)</code> point); use a <code>list</code> for homogeneous sequences whose size may change."
+  },
+  {
+    "id": "python.mutability_and2_dlists_04",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "MutabilityAnd2DLists",
+    "q": "When does slicing <code>b = a[:]</code> still share mutations between <code>a</code> and <code>b</code>?",
+    "a": "When <code>a</code> contains mutable elements (like nested lists) — slicing creates a shallow copy of outer references, not deep copies of inner objects."
+  },
+  {
+    "id": "python.mutability_and2_dlists_05",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "MutabilityAnd2DLists",
+    "q": "What breaks if you append to or remove elements from a <code>list</code> while iterating over it with <code>for x in xs:</code>?",
+    "a": "Index shifting causes the loop to skip elements or run endlessly."
+  },
+  {
+    "id": "python.mutability_and2_dlists_06",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "MutabilityAnd2DLists",
+    "q": "What happens if a <code>tuple</code> contains a <code>list</code>, e.g., <code>t = ([1], 2)</code>, and you run <code>t[0].append(9)</code>?",
+    "a": "It succeeds — the tuple cannot rebind index <code>0</code> to a new object, but the mutable list at index <code>0</code> can still be mutated in place."
+  },
+  {
+    "id": "python.mutability_and2_dlists_07",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "MutabilityAnd2DLists",
+    "q": "What do the built-ins <code>enumerate(seq)</code> and <code>zip(a, b)</code> yield?",
+    "a": "<code>enumerate</code> yields <code>(index, element)</code> pairs; <code>zip</code> pairs corresponding elements from <code>a</code> and <code>b</code>, stopping at the shorter iterable."
+  },
+  {
+    "id": "python.collections_and_namedtuples_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "CollectionsAndNamedtuples",
+    "q": "How do <code>set</code> lookup and ordering differ from a <code>list</code>?",
+    "a": "A <code>set</code> is unordered with no duplicates and gives $O(1)$ average membership checks (<code>x in s</code>), whereas a <code>list</code> is ordered with $O(n)$ search."
+  },
+  {
+    "id": "python.collections_and_namedtuples_02",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "CollectionsAndNamedtuples",
+    "q": "What happens if you try to put a <code>list</code> or <code>dict</code> inside a <code>set</code> or use it as a <code>dict</code> key?",
+    "a": "Python raises <code>TypeError: unhashable type</code> because mutable built-ins have no stable hash."
+  },
+  {
+    "id": "python.collections_and_namedtuples_03",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "CollectionsAndNamedtuples",
+    "q": "How does <code>d.get(key, default)</code> differ from <code>d[key]</code> when <code>key</code> is absent?",
+    "a": "<code>d[key]</code> raises <code>KeyError</code>; <code>d.get(key, default)</code> returns <code>default</code> (or <code>None</code> if omitted) without mutating <code>d</code>."
+  },
+  {
+    "id": "python.collections_and_namedtuples_04",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "CollectionsAndNamedtuples",
+    "q": "How do you update a field of a <code>namedtuple</code> object <code>p</code>?",
+    "a": "Call <code>p._replace(field=new_val)</code>, which returns a brand-new <code>namedtuple</code> instance because namedtuples are immutable."
+  },
+  {
+    "id": "python.collections_and_namedtuples_05",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "CollectionsAndNamedtuples",
+    "q": "Why choose a <code>namedtuple</code> over a <code>dict</code> for representing a structured record?",
+    "a": "A <code>namedtuple</code> fixes the set of fields as an immutable type with attribute access (<code>p.x</code>), whereas a <code>dict</code> is a mutable map of arbitrary keys."
+  },
+  {
+    "id": "python.collections_and_namedtuples_06",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "CollectionsAndNamedtuples",
+    "q": "What is the difference between <code>sorted(xs)</code> and <code>xs.sort()</code>?",
+    "a": "<code>sorted(xs)</code> works on any iterable and returns a new sorted list; <code>xs.sort()</code> mutates the list in place and returns <code>None</code>."
+  },
+  {
+    "id": "python.collections_and_namedtuples_07",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "CollectionsAndNamedtuples",
+    "q": "What breaks if you try to mutate a <code>namedtuple</code> attribute directly (e.g., <code>p.x = 5</code>)?",
+    "a": "Python raises <code>AttributeError</code> because namedtuples inherit tuple immutability."
+  },
+  {
+    "id": "python.files_paths_and_recursion_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "FilesPathsAndRecursion",
+    "q": "In <code>pathlib</code>, how do you join a directory <code>Path</code> <code>d</code> with a filename <code>'log.txt'</code>?",
+    "a": "<code>d / 'log.txt'</code> (the <code>/</code> operator is overloaded on <code>Path</code> objects)."
+  },
+  {
+    "id": "python.files_paths_and_recursion_02",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "FilesPathsAndRecursion",
+    "q": "Why prefer <code>pathlib.Path</code> over <code>os.path</code> string manipulation?",
+    "a": "<code>Path</code> treats paths as OS-independent objects with clear methods (<code>.iterdir()</code>, <code>.is_file()</code>, <code>.exists()</code>) instead of brittle string manipulation."
+  },
+  {
+    "id": "python.files_paths_and_recursion_03",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "FilesPathsAndRecursion",
+    "q": "Why is it important to close files (or use <code>with open(...) as f:</code>)?",
+    "a": "Closing flushes buffered writes to disk and frees scarce OS file descriptors; leaving files open can lose written data or exhaust OS limits."
+  },
+  {
+    "id": "python.files_paths_and_recursion_04",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "FilesPathsAndRecursion",
+    "q": "What does <code>f.readline()</code> include at the end of each line read from a text file?",
+    "a": "The trailing newline character <code>'\\n'</code> (except possibly on the very last line; EOF returns <code>''</code>)."
+  },
+  {
+    "id": "python.files_paths_and_recursion_05",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "FilesPathsAndRecursion",
+    "q": "What happens if an exception occurs inside a <code>with open(...) as f:</code> block?",
+    "a": "The context manager still guarantees <code>f.close()</code> runs automatically before the exception propagates."
+  },
+  {
+    "id": "python.files_paths_and_recursion_06",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "FilesPathsAndRecursion",
+    "q": "In recursive functions over arbitrarily nested lists, how do you test whether an item is a sublist vs a leaf?",
+    "a": "Use <code>isinstance(item, list)</code> — never <code>item is list</code> (which compares against the <code>list</code> class object and is always <code>False</code>)."
+  },
+  {
+    "id": "python.files_paths_and_recursion_07",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "FilesPathsAndRecursion",
+    "q": "When should you avoid recursion in Python even if a problem is naturally recursive?",
+    "a": "When recursion depth can exceed Python's stack limit (~1000 frames), because Python does not perform tail-call optimization and raises <code>RecursionError</code>."
+  },
+  {
+    "id": "python.exceptions_and_testing_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ExceptionsAndTesting",
+    "q": "In a <code>try / except / else / finally</code> block, when does the <code>else</code> clause run?",
+    "a": "Only if the <code>try</code> block completes without raising any exception."
+  },
+  {
+    "id": "python.exceptions_and_testing_02",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ExceptionsAndTesting",
+    "q": "When does the <code>finally</code> clause run in a <code>try</code> statement?",
+    "a": "Always — whether <code>try</code> succeeded, raised a caught/uncaught exception, or executed a <code>return</code>."
+  },
+  {
+    "id": "python.exceptions_and_testing_03",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "ExceptionsAndTesting",
+    "q": "Why is a bare <code>except:</code> or broad <code>except Exception:</code> dangerous?",
+    "a": "It silently swallows unexpected bugs (like <code>NameError</code> or <code>TypeError</code>) and hides programming errors alongside expected runtime failures."
+  },
+  {
+    "id": "python.exceptions_and_testing_04",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "ExceptionsAndTesting",
+    "q": "Why should low-level functions often let exceptions propagate rather than printing an error and returning <code>None</code>?",
+    "a": "Low-level code doesn't know how the caller or UI wants to recover or display errors; propagating separates error detection from error handling."
+  },
+  {
+    "id": "python.exceptions_and_testing_05",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "ExceptionsAndTesting",
+    "q": "What does <code>assert cond, msg</code> do when <code>cond</code> is falsy?",
+    "a": "Raises <code>AssertionError(msg)</code> (note: <code>assert</code> can be stripped when Python runs with <code>-O</code>, so never use it for runtime input validation)."
+  },
+  {
+    "id": "python.exceptions_and_testing_06",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ExceptionsAndTesting",
+    "q": "In <code>unittest.TestCase</code>, what are the three core steps of the TDD cycle?",
+    "a": "Red (write a failing test) → Green (write minimal code to pass) → Refactor (clean up while keeping tests green)."
+  },
+  {
+    "id": "python.exceptions_and_testing_07",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "ExceptionsAndTesting",
+    "q": "Why does writing unit tests first (TDD) improve program design?",
+    "a": "It forces functions to be small, decoupled from I/O/UI side effects, and communicate via clean parameters and return values."
+  },
+  {
+    "id": "python.modules_and_venv_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ModulesAndVenv",
+    "q": "What does a leading single underscore (e.g., <code>_helper</code>) signal in a Python module?",
+    "a": "That the name is protected/internal to the module — not part of its public API (convention only; Python does not block access at runtime)."
+  },
+  {
+    "id": "python.modules_and_venv_02",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "ModulesAndVenv",
+    "q": "Why separate a module's functions into public and protected (<code>_name</code>)?",
+    "a": "Callers only need to learn a small public interface, and you can freely refactor protected internals without breaking other modules."
+  },
+  {
+    "id": "python.modules_and_venv_03",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "ModulesAndVenv",
+    "q": "Why should protocol or game-logic modules avoid calling <code>print()</code> or <code>input()</code> directly?",
+    "a": "Embedding console I/O locks the logic to one UI; returning values/objects lets you swap in a GUI, PyGame view, or automated tests cleanly."
+  },
+  {
+    "id": "python.modules_and_venv_04",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "ModulesAndVenv",
+    "q": "What is the difference between <code>import math</code> and <code>from math import sqrt</code> if a module attribute is reassigned later?",
+    "a": "<code>import math</code> binds the module object (<code>math.sqrt</code> always sees updates); <code>from math import sqrt</code> copies a local binding at import time."
+  },
+  {
+    "id": "python.modules_and_venv_05",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "ModulesAndVenv",
+    "q": "What causes a circular import failure between modules <code>a.py</code> and <code>b.py</code>?",
+    "a": "Module <code>a</code> imports <code>b</code> before finishing its own definitions, and <code>b</code> immediately tries to use a name from <code>a</code> that hasn't been bound yet."
+  },
+  {
+    "id": "python.modules_and_venv_06",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ModulesAndVenv",
+    "q": "What command creates a Python virtual environment in the current folder?",
+    "a": "<code>python -m venv .</code> (or specifying a target directory path)."
+  },
+  {
+    "id": "python.modules_and_venv_07",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "ModulesAndVenv",
+    "q": "Why use a virtual environment (<code>venv</code>) when installing third-party libraries with <code>pip</code>?",
+    "a": "To isolate each project's dependencies and library versions so installing or upgrading a package for one project cannot break another."
+  },
+  {
+    "id": "python.classes_and_duck_typing_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ClassesAndDuckTyping",
+    "q": "What is the role of <code>__init__(self, ...)</code> in a Python class?",
+    "a": "It initializes a newly constructed object's attributes right after creation; it must not return a non-<code>None</code> value."
+  },
+  {
+    "id": "python.classes_and_duck_typing_02",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ClassesAndDuckTyping",
+    "q": "What does Python translate the method call <code>c.count(5)</code> into under the hood?",
+    "a": "<code>Counter.count(c, 5)</code> — binding the receiver <code>c</code> to the first parameter <code>self</code>."
+  },
+  {
+    "id": "python.classes_and_duck_typing_03",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "ClassesAndDuckTyping",
+    "q": "Why should every attribute of an object be initialized inside <code>__init__</code>?",
+    "a": "So every instance of the class has a consistent set of attributes from birth, preventing <code>AttributeError</code> depending on which methods ran first."
+  },
+  {
+    "id": "python.classes_and_duck_typing_04",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "ClassesAndDuckTyping",
+    "q": "Why prefix internal attributes with an underscore (<code>self._value</code>)?",
+    "a": "To signal they are private implementation details whose invariants should only be modified through the class's public methods."
+  },
+  {
+    "id": "python.classes_and_duck_typing_05",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "ClassesAndDuckTyping",
+    "q": "What is duck typing in Python?",
+    "a": "Treating objects as interchangeable based on the methods/attributes they support (their interface) rather than their concrete class or inheritance."
+  },
+  {
+    "id": "python.classes_and_duck_typing_06",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "ClassesAndDuckTyping",
+    "q": "Why does checking <code>isinstance(obj, SpecificClass)</code> violate duck typing?",
+    "a": "It rejects any new or mock object that implements the exact same interface/methods unless it inherits from or is that concrete class."
+  },
+  {
+    "id": "python.classes_and_duck_typing_07",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "ClassesAndDuckTyping",
+    "q": "What happens at runtime if an object passed to a duck-typed function lacks a required method?",
+    "a": "Python raises <code>AttributeError</code> when that method is accessed (rather than failing a type check beforehand)."
+  },
+  {
+    "id": "python.sockets_and_protocols_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "SocketsAndProtocols",
+    "q": "In networking, what distinct roles do an IP address and a port number play?",
+    "a": "The IP address identifies which machine on the network; the port (1–65535) identifies which listening program on that machine receives the connection."
+  },
+  {
+    "id": "python.sockets_and_protocols_02",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "SocketsAndProtocols",
+    "q": "What do IP address <code>127.0.0.1</code> and hostname <code>localhost</code> refer to?",
+    "a": "The loopback address — a computer connecting back to itself for local client/server testing."
+  },
+  {
+    "id": "python.sockets_and_protocols_03",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "SocketsAndProtocols",
+    "q": "How do <code>str</code> and <code>bytes</code> convert between each other in Python?",
+    "a": "<code>s.encode('utf-8')</code> turns a <code>str</code> into <code>bytes</code>; <code>b.decode('utf-8')</code> turns <code>bytes</code> back into a <code>str</code>."
+  },
+  {
+    "id": "python.sockets_and_protocols_04",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "SocketsAndProtocols",
+    "q": "Why must you call <code>out_file.flush()</code> after <code>out_file.write(...)</code> on a socket pseudo-file (<code>makefile</code>)?",
+    "a": "Pseudo-file writes are buffered in local memory; without <code>flush()</code>, the bytes never leave over the socket and the server stalls waiting for input."
+  },
+  {
+    "id": "python.sockets_and_protocols_05",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "SocketsAndProtocols",
+    "q": "Why do text protocols like Polling and I32CFSP require <code>'\\r\\n'</code> instead of just <code>'\\n'</code>?",
+    "a": "The protocol defines CRLF (<code>'\\r\\n'</code>) as the line terminator; sending only <code>'\\n'</code> leaves the server waiting forever for the end of the line."
+  },
+  {
+    "id": "python.sockets_and_protocols_06",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "SocketsAndProtocols",
+    "q": "When closing a socket wrapped with <code>makefile</code> pseudo-files, what must you close?",
+    "a": "Close both pseudo-file wrappers (input and output) <b>and</b> the underlying socket object (ideally in a <code>finally</code> or <code>with</code> block)."
+  },
+  {
+    "id": "python.sockets_and_protocols_07",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "SocketsAndProtocols",
+    "q": "Why should a client never blindly trust lines sent by a remote server?",
+    "a": "Network data can be malformed, corrupted, or from the wrong server/protocol; validating replies and raising a protocol error catches mismatches immediately."
+  },
+  {
+    "id": "python.httpand_web_apis_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "HTTPAndWebAPIs",
+    "q": "What are the main parts of an HTTP URL like <code>https://host:443/path?k=v</code>?",
+    "a": "Scheme (<code>https</code>), host (<code>host</code>), optional port (<code>443</code>), path (<code>/path</code>), and query string (<code>?k=v</code>)."
+  },
+  {
+    "id": "python.httpand_web_apis_02",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "HTTPAndWebAPIs",
+    "q": "Why must query parameters be built with <code>urllib.parse.urlencode(...)</code> instead of string concatenation?",
+    "a": "<code>urlencode</code> percent-encodes spaces and reserved characters (<code>&amp;</code>, <code>=</code>, <code>?</code>) so user values cannot corrupt the URL structure."
+  },
+  {
+    "id": "python.httpand_web_apis_03",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "HTTPAndWebAPIs",
+    "q": "What type does <code>urllib.request.urlopen(url).read()</code> return?",
+    "a": "A <code>bytes</code> object — you must <code>.decode(encoding)</code> it before treating it as a Python <code>str</code>."
+  },
+  {
+    "id": "python.httpand_web_apis_04",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "HTTPAndWebAPIs",
+    "q": "How does <code>HTTPS</code> differ from <code>HTTP</code>?",
+    "a": "<code>HTTPS</code> runs the exact same HTTP protocol over an encrypted TLS/SSL connection so eavesdroppers cannot read or tamper with requests/responses."
+  },
+  {
+    "id": "python.httpand_web_apis_05",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "HTTPAndWebAPIs",
+    "q": "Why is specifying the right character encoding when decoding an HTTP response critical?",
+    "a": "Bytes have no inherent text meaning; decoding UTF-8 bytes with the wrong encoding (or ignoring the response's <code>Content-Type</code> charset) corrupts characters or raises <code>UnicodeDecodeError</code>."
+  },
+  {
+    "id": "python.httpand_web_apis_06",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "HTTPAndWebAPIs",
+    "q": "What do <code>json.loads(text)</code> and <code>json.dumps(obj)</code> do?",
+    "a": "<code>json.loads</code> parses a JSON-formatted <code>str</code> into Python objects (<code>dict</code>, <code>list</code>, etc.); <code>json.dumps</code> serializes Python objects into a JSON <code>str</code>."
+  },
+  {
+    "id": "python.httpand_web_apis_07",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "HTTPAndWebAPIs",
+    "q": "What breaks if your Web API code assumes a parsed JSON dictionary always contains a given key?",
+    "a": "Error responses or missing fields omit expected keys, raising <code>KeyError</code> unless checked or handled safely."
+  },
+  {
+    "id": "python.py_game_basics_and_model_view_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "PyGameBasicsAndModelView",
+    "q": "In PyGame's pixel coordinate system, where is <code>(0, 0)</code> and which way do $x$ and $y$ increase?",
+    "a": "<code>(0, 0)</code> is the top-left corner; $x$ increases rightward and $y$ increases <b>downward</b>."
+  },
+  {
+    "id": "python.py_game_basics_and_model_view_02",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "PyGameBasicsAndModelView",
+    "q": "Why does PyGame require calling <code>pygame.display.flip()</code> after drawing shapes?",
+    "a": "PyGame draws to an off-screen back buffer; <code>flip()</code> swaps the complete frame onto the screen at once to prevent flicker and half-drawn tearing."
+  },
+  {
+    "id": "python.py_game_basics_and_model_view_03",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "PyGameBasicsAndModelView",
+    "q": "Why call <code>clock.tick(30)</code> inside a PyGame loop instead of running as fast as possible?",
+    "a": "It caps the frame rate (e.g., 30 FPS) so animation speed stays consistent across computers and the loop doesn't peg the CPU at 100%."
+  },
+  {
+    "id": "python.py_game_basics_and_model_view_04",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "PyGameBasicsAndModelView",
+    "q": "Why should <code>pygame.quit()</code> be placed in a <code>finally</code> block around the game loop?",
+    "a": "So PyGame cleans up the display window and resources even if an unexpected exception crashes the loop."
+  },
+  {
+    "id": "python.py_game_basics_and_model_view_05",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "PyGameBasicsAndModelView",
+    "q": "In Model-View separation, what does the Model own vs the View?",
+    "a": "The Model owns game rules, state, and mechanics (UI-agnostic); the View owns drawing, layout, and translating user input events."
+  },
+  {
+    "id": "python.py_game_basics_and_model_view_06",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "PyGameBasicsAndModelView",
+    "q": "Why should a PyGame Model store fractional coordinates in $[0.0, 1.0]$ instead of pixel coordinates?",
+    "a": "Fractional coordinates are independent of window size (e.g., $(0.5, 0.5)$ is always center), so resizing the window scales everything cleanly without altering the Model."
+  },
+  {
+    "id": "python.py_game_basics_and_model_view_07",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "PyGameBasicsAndModelView",
+    "q": "How do you convert between fractional coordinates $(f_x, f_y)$ and pixel coordinates $(p_x, p_y)$ on a surface of size $(W, H)$?",
+    "a": "Model → View: $p_x = f_x \\cdot W,\\; p_y = f_y \\cdot H$.<br>View → Model (click): $f_x = p_x / W,\\; f_y = p_y / H$."
+  },
+  {
+    "id": "python.py_game_inputs_and_design_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "PyGameInputsAndDesign",
+    "q": "What is the core difference between handling <code>pygame.KEYDOWN</code>/<code>KEYUP</code> events vs calling <code>pygame.key.get_pressed()</code>?",
+    "a": "<code>KEYDOWN</code>/<code>KEYUP</code> report edge-triggered state <b>changes</b> since last frame; <code>get_pressed()</code> polls the current held-down state of all keys at that instant."
+  },
+  {
+    "id": "python.py_game_inputs_and_design_02",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "PyGameInputsAndDesign",
+    "q": "When is <code>pygame.KEYDOWN</code> better than <code>pygame.key.get_pressed()</code>?",
+    "a": "For discrete single-trigger actions (like rotating a piece or firing once per press), or when you need the exact chronological order of keystrokes."
+  },
+  {
+    "id": "python.py_game_inputs_and_design_03",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "PyGameInputsAndDesign",
+    "q": "How can you track all currently held keys using only <code>pygame.event.get()</code> (without <code>pygame.key</code>)?",
+    "a": "Maintain a <code>set</code> of held keys: add <code>event.key</code> on <code>pygame.KEYDOWN</code> and discard it on <code>pygame.KEYUP</code>."
+  },
+  {
+    "id": "python.py_game_inputs_and_design_04",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "PyGameInputsAndDesign",
+    "q": "Which attributes carry the new window size on <code>VIDEORESIZE</code> and click location on <code>MOUSEBUTTONDOWN</code>?",
+    "a": "<code>event.size</code> is <code>(width, height)</code> on <code>VIDEORESIZE</code>; <code>event.pos</code> is <code>(x, y)</code> in pixels on <code>MOUSEBUTTONDOWN</code>."
+  },
+  {
+    "id": "python.py_game_inputs_and_design_05",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "PyGameInputsAndDesign",
+    "q": "Why is loading images or sounds inside the PyGame loop a major performance bug?",
+    "a": "Disk I/O and decoding happen 30–60 times per second, stuttering the frame rate; assets must be loaded once before the loop."
+  },
+  {
+    "id": "python.py_game_inputs_and_design_06",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "PyGameInputsAndDesign",
+    "q": "In a 2D grid game like Columns or Connect Four, what bug happens when mixing up <code>board[col][row]</code> vs <code>board[row][col]</code>?",
+    "a": "Swapping axes flips rows/columns or raises <code>IndexError</code> on non-square boards; pick one convention for the Model and translate only in the View."
+  },
+  {
+    "id": "python.py_game_inputs_and_design_07",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "PyGameInputsAndDesign",
+    "q": "Why does Model-View separation make a PyGame or GUI application much easier to unit-test with <code>unittest</code>?",
+    "a": "Because all game rules and state transitions live in the pure-Python Model class, which can be tested without opening a display window or faking mouse events."
   }
 ]

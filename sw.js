@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dym-walk-v1';
+const CACHE_NAME = 'dym-walk-v2';
 const ASSETS = [
   './',
   './index.html',
