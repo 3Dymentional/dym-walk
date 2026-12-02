@@ -361,8 +361,9 @@
   </div>
 
   <script>
+    const BASE_COURSES = ['Statics', 'Thermo', 'Diff EQ', 'Python'];
     const MODE_FILTERS = ['Stale 4/5', 'Bug Shield', 'Typology'];
-    let FILTERS = ['All', ...MODE_FILTERS];
+    let FILTERS = ['All', ...BASE_COURSES, ...MODE_FILTERS];
     const STORAGE_KEY = 'dym_walk_state_v1';
 
     let deck = [];
@@ -427,8 +428,8 @@
     }
 
     function buildFilters() {
-      const courses = [...new Set(deck.map(c => c.course).filter(Boolean))];
-      const modes = [...new Set(deck.map(c => c.mode).filter(Boolean))];
+      const courses = [...new Set([...BASE_COURSES, ...deck.map(c => c.course).filter(Boolean)])];
+      const modes = [...new Set([...MODE_FILTERS, ...deck.map(c => c.mode).filter(Boolean)])];
       FILTERS = ['All', ...courses, ...modes.filter(m => !courses.includes(m))];
     }
 
