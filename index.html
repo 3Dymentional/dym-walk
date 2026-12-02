@@ -81,10 +81,41 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.82rem;
+      padding: 7px 10px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .icon-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .reset-link {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     .filters {
@@ -318,9 +349,18 @@
     <header>
       <div class="brand">Dym<span>Walk</span></div>
       <div class="top-actions">
-        <button class="icon-btn" id="speakBtn" title="Read aloud">🔊 Read</button>
-        <button class="icon-btn" id="exportBtn" title="Copy session log">📋 Log</button>
-        <button class="icon-btn" id="resetBtn" title="Reset session">↻</button>
+        <button class="icon-btn" id="speakBtn" title="Read aloud">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span>Read</span>
+        </button>
+        <button class="icon-btn" id="exportBtn" title="Copy session log">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Log</span>
+        </button>
+        <button class="icon-btn" id="topRetryBtn" title="Retry missed or shaky cards" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span id="topRetryLabel">Retry</span>
+        </button>
       </div>
     </header>
 
@@ -358,6 +398,10 @@
     <div class="actions" id="actionBar">
       <button class="btn-reveal" id="revealBtn">Reveal Answer</button>
     </div>
+
+    <div class="footer-actions">
+      <button class="reset-link" id="resetBtn">Reset Current Category</button>
+    </div>
   </div>
 
   <script>
@@ -394,6 +438,8 @@
       sumMiss: document.getElementById('sumMiss'),
       speakBtn: document.getElementById('speakBtn'),
       exportBtn: document.getElementById('exportBtn'),
+      topRetryBtn: document.getElementById('topRetryBtn'),
+      topRetryLabel: document.getElementById('topRetryLabel'),
       resetBtn: document.getElementById('resetBtn'),
       copySummaryBtn: document.getElementById('copySummaryBtn'),
       retryMissedBtn: document.getElementById('retryMissedBtn'),
@@ -412,6 +458,12 @@
       }
     }
 
+    function updateRetryBtn() {
+      const unresolved = getAllResults().filter(r => r.score < 4 && r.retryScore !== 4);
+      els.topRetryBtn.disabled = unresolved.length === 0;
+      els.topRetryLabel.textContent = unresolved.length > 0 ? `Retry (${unresolved.length})` : 'Retry';
+    }
+
     function saveState() {
       sessions[activeFilter] = {
         idx,
@@ -423,6 +475,7 @@
         activeFilter,
         sessions
       }));
+      updateRetryBtn();
     }
 
     function loadState() {
@@ -549,11 +602,16 @@
     function grade(score) {
       const c = queue[idx];
       if (isRetry) {
-        const entry = results.find(r => r.id === c.id);
-        if (entry) {
-          entry.retryScore = score;
-          entry.retryTs = new Date().toISOString();
-        }
+        const now = new Date().toISOString();
+        const updateEntry = (arr) => {
+          const entry = (arr || []).find(r => r.id === c.id);
+          if (entry) {
+            entry.retryScore = score;
+            entry.retryTs = now;
+          }
+        };
+        updateEntry(results);
+        Object.values(sessions).forEach(s => updateEntry(s.results));
       } else {
         results.push({ id: c.id, course: c.course, mode: c.mode, score, ts: new Date().toISOString() });
       }
@@ -634,11 +692,24 @@
       window.speechSynthesis.speak(utter);
     }
 
+    function startGlobalRetry() {
+      const missedIds = new Set(getAllResults().filter(r => r.score < 4 && r.retryScore !== 4).map(r => r.id));
+      if (missedIds.size === 0) return;
+      queue = deck.filter(c => missedIds.has(c.id));
+      idx = 0;
+      isRetry = true;
+      revealed = false;
+      saveState();
+      renderCard();
+    }
+
     els.card.onclick = () => { if (!revealed) reveal(); };
     els.speakBtn.onclick = speakCurrent;
     els.exportBtn.onclick = copyLog;
     els.copySummaryBtn.onclick = copyLog;
+    els.topRetryBtn.onclick = startGlobalRetry;
     els.resetBtn.onclick = () => {
+      if (!confirm(`Reset progress for "${activeFilter}"?`)) return;
       idx = 0; isRetry = false; results = []; buildQueue(); saveState(); renderCard();
     };
     els.retryMissedBtn.onclick = () => {
@@ -647,6 +718,7 @@
       queue = deck.filter(c => missedIds.has(c.id));
       idx = 0;
       isRetry = true;
+      revealed = false;
       saveState();
       renderCard();
     };
@@ -675,6 +747,7 @@
         restoreFilterSession('All');
       }
       renderFilters();
+      updateRetryBtn();
       renderCard();
     }
 
