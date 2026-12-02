@@ -1,0 +1,111 @@
+[
+  {
+    "id": "thermo.boundary_work_stops",
+    "course": "Thermo",
+    "mode": "Stale 4/5",
+    "due": "R 0% (Due)",
+    "q": "Piston-cylinder hits mechanical stops before reaching $P_2$, or compresses against a linear spring. What is the exact geometric $P\\text{-}V$ work blueprint?",
+    "a": "<strong>1. Constant-pressure portion:</strong> $W_1 = P_{\\text{float}}(V_{\\text{stops}} - V_1)$.<br><strong>2. Against stops:</strong> $V = \\text{const} \\implies W = 0$.<br><strong>3. Linear spring:</strong> Trapezoid area = $P_{\\text{ext}}\\Delta V + \\frac{1}{2}(P_2 + P_1 - 2P_{\\text{ext}})\\Delta V$ (rectangle + triangle $\\frac{1}{2}k(x_2^2 - x_1^2)$).",
+    "shield": "bug.sudden_compression: If compressed by sudden constant external pressure, substitute $P_{\\text{ext}} = P_2$ directly into First Law before solving for $T_2$."
+  },
+  {
+    "id": "statics.system_reductions",
+    "course": "Statics",
+    "mode": "Stale 4/5",
+    "due": "R 2% (Due)",
+    "q": "Reducing a 2D force-couple system at $A$ to an equivalent single force $\\vec{R}$ at $B$ (or finding its line-of-action intercept): what is the exact sign & moment-shift rule?",
+    "a": "$\\vec{R} = \\sum \\vec{F}$ (invariant).<br>$\\vec{M}_B = \\sum \\vec{M}_A + \\vec{r}_{A/B} \\times \\vec{R}$, where $\\vec{r}_{A/B} = \\vec{r}_A - \\vec{r}_B$ (arrow points <strong>from</strong> new pivot $B$ <strong>to</strong> old point $A$).<br>To eliminate $\\vec{M}$, shift perpendicular distance $d = |M_O| / |R|$ so $\\vec{r} \\times \\vec{R}$ matches $\\vec{M}_O$.",
+    "shield": "bug.final_inversion: Draw the pivot-to-force arrow $\\vec{r}_{\\text{force}} - \\vec{r}_{\\text{pivot}}$ and verify CCW (+) / CW (-) before boxing."
+  },
+  {
+    "id": "diffeq.eigen_distinct_real",
+    "course": "Diff EQ",
+    "mode": "Stale 4/5",
+    "due": "R 67%",
+    "q": "Given $\\vec{x}' = A\\vec{x}$ with distinct real eigenvalues $\\lambda_1, \\lambda_2$, how do you build the fundamental matrix $\\Psi(t)$ and solve an IVP $\\vec{x}(0)=\\vec{x}_0$?",
+    "a": "1. Solve $(A - \\lambda_i I)\\vec{v}_i = \\vec{0}$ for eigenvectors $\\vec{v}_1, \\vec{v}_2$.<br>2. Columns of $\\Psi(t)$ are $e^{\\lambda_1 t}\\vec{v}_1$ and $e^{\\lambda_2 t}\\vec{v}_2$.<br>3. General solution: $\\vec{x}(t) = \\Psi(t)\\vec{c}$, with $\\vec{c} = \\Psi(0)^{-1}\\vec{x}_0$.",
+    "shield": "bug.sign_isolation: Wrap negative diagonal entries $(a_{ii} - \\lambda)$ in parentheses before taking $\\det(A - \\lambda I) = 0$."
+  },
+  {
+    "id": "diffeq.matrix_exp",
+    "course": "Diff EQ",
+    "mode": "Stale 4/5",
+    "due": "R 80%",
+    "q": "When is $e^{At} = E e^{Dt} E^{-1}$ vs. $e^{\\lambda t}(I + Nt + \\frac{1}{2}N^2 t^2 + \\dots)$?",
+    "a": "<strong>Diagonalizable ($n$ independent eigenvectors):</strong> $e^{At} = E e^{Dt} E^{-1}$.<br><strong>Repeated eigenvalue $\\lambda$ (defective / nilpotent split):</strong> Write $A = \\lambda I + N$. Since $\\lambda I$ and $N$ commute, $e^{At} = e^{\\lambda t} e^{Nt}$ where $N^k = 0$ truncates the Taylor series.",
+    "shield": "bug.arithmetic_chain_rush: Group terms by basis vector first and check $e^{At}|_{t=0} = I$ as a 5-second checksum."
+  },
+  {
+    "id": "statics.2d_equilibrium",
+    "course": "Statics",
+    "mode": "Stale 4/5",
+    "due": "R 88%",
+    "q": "Before writing $\\sum F_x = 0, \\sum F_y = 0, \\sum M_O = 0$ on a 2D rigid body, what is your pivot-selection rule?",
+    "a": "Pick the moment pivot $O$ at the intersection of <strong>at least 2 unknown reaction lines</strong> (e.g., a pin support) so they drop out of $\\sum M_O = 0$, giving a 1-unknown equation immediately.",
+    "shield": "bug.fixed_couple_omission: 2D fixed support blocks 2 translations + 1 rotation $\\implies 3$ unknowns $(F_x, F_y, M)$."
+  },
+  {
+    "id": "bug.quality_boundary",
+    "course": "Thermo",
+    "mode": "Bug Shield",
+    "q": "You are given $(P, v)$ or $(T, u)$ for a pure substance (e.g., water or R-134a). What is the mandatory Dome Gate Check before using ideal gas or single-phase tables?",
+    "a": "1. Look up saturated properties $y_f, y_g$ at the given $P$ or $T$.<br>2. Check $y_f \\le y \\le y_g$: if true, you are <strong>inside the saturation dome</strong> ($T = T_{\\text{sat}}(P)$, 1 DOF) and define quality $x = \\frac{y - y_f}{y_g - y_f}$.<br>3. If $y > y_g \\to$ superheated vapor; if $y < y_f \\to$ compressed liquid (or $v_1$ vs $v_c$ check).",
+    "shield": "Never define $x$ outside $[0, 1]$, and never use $PV=RT$ on saturated/near-dome steam."
+  },
+  {
+    "id": "bug.two_force_redundancy",
+    "course": "Statics",
+    "mode": "Bug Shield",
+    "q": "You see a frame member pinned at both ends $A$ and $B$. When can you collapse its 4 reaction unknowns into a single axial force $F_{AB}$?",
+    "a": "<strong>Two-Force Member condition:</strong> Pinned at exactly 2 points <strong>AND zero intermediate loads/couples</strong> between $A$ and $B$.<br>Then $\\vec{F}_A$ and $\\vec{F}_B$ must be equal, opposite, and collinear along line $AB$.",
+    "shield": "If there is a pulley, weight, or external force anywhere mid-span, it is NOT a two-force member."
+  },
+  {
+    "id": "bug.units_scaling",
+    "course": "Thermo",
+    "mode": "Bug Shield",
+    "q": "What is the mandatory Pre-Compute Unit Normalization before substituting numbers into Thermo First Law or Ideal Gas equations?",
+    "a": "Convert upfront: $P \\to \\text{kPa}$, $T \\to \\text{K}$ ($^\\circ\\text{C} + 273.15$), $V \\to \\text{m}^3$ ($1\\text{ L} = 10^{-3}\\text{ m}^3$).<br>Remember: $1\\text{ kPa} \\cdot \\text{m}^3 = 1\\text{ kJ}$. Always tag $\\text{kJ}$ vs $\\text{kJ/kg}$ on every output.",
+    "shield": "Check $\\bar{R}/M = R$ ($\\text{kJ}/(\\text{kg}\\cdot\\text{K})$) before multiplying by $m$ vs $n$."
+  },
+  {
+    "id": "statics.truss_joints_vs_sections",
+    "course": "Statics",
+    "mode": "Typology",
+    "q": "Truss problem asks for the force in <strong>just 1 or 2 interior members</strong> of a 12-member truss. Which method, and what is the cut rule?",
+    "a": "<strong>Method of Sections</strong> (do NOT march joint-by-joint).<br>Cut through at most <strong>3 members</strong> including the target member, isolate the simpler half, and take $\\sum M = 0$ at the intersection of the other 2 unknown cut members.",
+    "shield": "Scan for zero-force members first: (1) 2 collinear + 1 non-collinear unloaded joint $\\implies$ 3rd = 0; (2) 2 non-collinear unloaded joint $\\implies$ both = 0."
+  },
+  {
+    "id": "statics.centroids_composite",
+    "course": "Statics",
+    "mode": "Typology",
+    "q": "Composite area with a rectangular plate and a circular cutout: what is the setup blueprint for $\\bar{x}$ and $\\bar{y}$?",
+    "a": "Decompose into primitive shapes with <strong>negative area</strong> for cutouts/holes:<br>$\\bar{x} = \\frac{\\sum \\tilde{x}_i A_i}{\\sum A_i}$, $\\quad \\bar{y} = \\frac{\\sum \\tilde{y}_i A_i}{\\sum A_i}$.<br>Check symmetry axes first—any axis of symmetry forces the centroid onto that axis.",
+    "shield": "Measure every $\\tilde{x}_i, \\tilde{y}_i$ from the SAME global origin (watch semicircle $4r/(3\\pi)$ direction!)."
+  },
+  {
+    "id": "statics.parallel_axis",
+    "course": "Statics",
+    "mode": "Typology",
+    "q": "Why can you NOT shift area moment of inertia $I_x$ directly from axis $A$ to arbitrary axis $B$ using $I_B = I_A + A d^2$?",
+    "a": "The Parallel-Axis Theorem $I = \\bar{I} + A d^2$ <strong>only</strong> works when $\\bar{I}$ is about the <strong>shape's own centroidal axis</strong>!<br>To go from $A$ to $B$, shift $A \\to \\text{centroid}$ (subtract $Ad_A^2$) first, then $\\text{centroid} \\to B$ (add $Ad_B^2$).",
+    "shield": "For composite shapes, compute $\\bar{I}_i + A_i d_i^2$ for each piece about the target axis, subtracting holes."
+  },
+  {
+    "id": "thermo.cv_steady_vs_transient",
+    "course": "Thermo",
+    "mode": "Typology",
+    "q": "Open-system problem: Steady-state nozzle/turbine vs. charging a rigid tank from a supply line. How do the Mass & Energy balances differ?",
+    "a": "<strong>Steady-State:</strong> $\\sum \\dot{m}_i = \\sum \\dot{m}_e$ and $0 = \\dot{Q} - \\dot{W} + \\sum \\dot{m}_i(h_i + \\frac{V_i^2}{2} + gz_i) - \\sum \\dot{m}_e(\\dots)$.<br><strong>Transient Tank Charging:</strong> $m_2 - m_1 = m_{\\text{in}}$ and $m_2 u_2 - m_1 u_1 = m_{\\text{in}} h_{\\text{in}} + Q - W$ (internal energy $u$ inside CV, enthalpy $h$ crossing boundary!).",
+    "shield": "Never use $h_2, h_1$ for stored tank mass—stored energy is $u$, flowing boundary energy is $h = u + Pv$."
+  },
+  {
+    "id": "thermo.isentropic_vs_entropy",
+    "course": "Thermo",
+    "mode": "Typology",
+    "q": "When a problem says 'reversible and adiabatic' turbine or compressor, what is the exact thermodynamic shortcut, and what is $\\eta_{\\text{isen}}$?",
+    "a": "Reversible + adiabatic $\\implies S_{\\text{gen}} = 0, \\dot{Q} = 0 \\implies s_2 = s_1$ (<strong>Isentropic</strong>).<br>Find $s_1$ at inlet, set $s_{2s} = s_1$ at $P_2$ to get $h_{2s}$.<br><strong>Turbine:</strong> $\\eta_T = \\frac{h_1 - h_2}{h_1 - h_{2s}} < 1$. <strong>Compressor/Pump:</strong> $\\eta_C = \\frac{h_{2s} - h_1}{h_2 - h_1} < 1$.",
+    "shield": "Actual work is LESS than ideal for a turbine, and GREATER than ideal for a compressor/pump ($\\eta$ always $< 1$)."
+  }
+]

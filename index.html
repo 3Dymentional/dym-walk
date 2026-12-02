@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Dym-Learning Walk</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      height: 100%;
+      overflow-x: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: calc(var(--safe-top) + 10px) 16px calc(var(--safe-bottom) + 12px);
+      gap: 12px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .card {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-course { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+    .badge-mode { background: rgba(167, 139, 250, 0.15); color: var(--purple); }
+    .badge-due { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+
+    .subskill {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .question {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tap-hint {
+      margin-top: auto;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 12px 0 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .answer-box {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeIn 0.15s ease;
+    }
+
+    .answer-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green);
+    }
+
+    .answer-text {
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    .shield-box {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 3px solid var(--amber);
+      padding: 10px 12px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #fde68a;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .btn-reveal {
+      grid-column: 1 / -1;
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-grade {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .btn-grade small { font-size: 0.7rem; font-weight: 500; opacity: 0.85; }
+    .btn-miss { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .btn-shaky { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .btn-cold { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.4); }
+
+    .summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary h2 { margin: 0; font-size: 1.25rem; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 1.4rem; font-weight: 800; }
+    .stat-box .lbl { font-size: 0.75rem; color: var(--muted); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+    .katex { font-size: 1.02em; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">Dym<span>Walk</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="speakBtn" title="Read aloud">🔊 Read</button>
+        <button class="icon-btn" id="exportBtn" title="Copy session log">📋 Log</button>
+        <button class="icon-btn" id="resetBtn" title="Reset session">↻</button>
+      </div>
+    </header>
+
+    <div class="filters" id="filters"></div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 / 0</span>
+    </div>
+
+    <main class="card" id="card">
+      <div class="meta" id="cardMeta"></div>
+      <div class="subskill" id="cardSubskill"></div>
+      <div class="question" id="cardQuestion">Loading deck...</div>
+      <div class="tap-hint" id="tapHint">Tap card or button below to reveal</div>
+      <div class="answer-box hidden" id="answerBox">
+        <div class="answer-label">Blueprint / Answer</div>
+        <div class="answer-text" id="cardAnswer"></div>
+        <div class="shield-box hidden" id="cardShield"></div>
+      </div>
+    </main>
+
+    <section class="summary hidden" id="summaryView">
+      <h2>Walk Complete</h2>
+      <div class="stat-row">
+        <div class="stat-box"><div class="num" id="sumCold" style="color:var(--green)">0</div><div class="lbl">Cold (4)</div></div>
+        <div class="stat-box"><div class="num" id="sumShaky" style="color:var(--amber)">0</div><div class="lbl">Shaky (3)</div></div>
+        <div class="stat-box"><div class="num" id="sumMiss" style="color:var(--red)">0</div><div class="lbl">Missed (1)</div></div>
+      </div>
+      <button class="btn-primary" id="copySummaryBtn">Copy Handoff Log for Antigravity</button>
+      <button class="btn-secondary" id="restartBtn">Drill Again / Missed Only</button>
+    </section>
+
+    <div class="actions" id="actionBar">
+      <button class="btn-reveal" id="revealBtn">Reveal Answer</button>
+    </div>
+  </div>
+
+  <script>
+    const FILTERS = ['All', 'Stale 4/5', 'Bug Shield', 'Typology', 'Statics', 'Thermo', 'Diff EQ'];
+    const STORAGE_KEY = 'dym_walk_state_v1';
+
+    let deck = [];
+    let activeFilter = 'All';
+    let queue = [];
+    let idx = 0;
+    let revealed = false;
+    let results = [];
+
+    const els = {
+      filters: document.getElementById('filters'),
+      progressFill: document.getElementById('progressFill'),
+      progressText: document.getElementById('progressText'),
+      card: document.getElementById('card'),
+      cardMeta: document.getElementById('cardMeta'),
+      cardSubskill: document.getElementById('cardSubskill'),
+      cardQuestion: document.getElementById('cardQuestion'),
+      tapHint: document.getElementById('tapHint'),
+      answerBox: document.getElementById('answerBox'),
+      cardAnswer: document.getElementById('cardAnswer'),
+      cardShield: document.getElementById('cardShield'),
+      actionBar: document.getElementById('actionBar'),
+      summaryView: document.getElementById('summaryView'),
+      sumCold: document.getElementById('sumCold'),
+      sumShaky: document.getElementById('sumShaky'),
+      sumMiss: document.getElementById('sumMiss'),
+      speakBtn: document.getElementById('speakBtn'),
+      exportBtn: document.getElementById('exportBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      copySummaryBtn: document.getElementById('copySummaryBtn'),
+      restartBtn: document.getElementById('restartBtn')
+    };
+
+    function renderMath(el) {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ activeFilter, idx, results }));
+    }
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      } catch { return null; }
+    }
+
+    function buildQueue() {
+      if (activeFilter === 'All') queue = [...deck];
+      else if (['Statics', 'Thermo', 'Diff EQ'].includes(activeFilter)) {
+        queue = deck.filter(c => c.course === activeFilter);
+      } else {
+        queue = deck.filter(c => c.mode === activeFilter);
+      }
+    }
+
+    function renderFilters() {
+      els.filters.innerHTML = '';
+      FILTERS.forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (f === activeFilter ? ' active' : '');
+        btn.textContent = f;
+        btn.onclick = () => {
+          activeFilter = f;
+          idx = 0;
+          results = [];
+          revealed = false;
+          buildQueue();
+          saveState();
+          renderFilters();
+          renderCard();
+        };
+        els.filters.appendChild(btn);
+      });
+    }
+
+    function renderCard() {
+      const total = queue.length;
+      if (total === 0) {
+        els.card.classList.remove('hidden');
+        els.summaryView.classList.add('hidden');
+        els.cardQuestion.textContent = 'No cards match this filter.';
+        els.actionBar.innerHTML = '';
+        return;
+      }
+
+      if (idx >= total) {
+        showSummary();
+        return;
+      }
+
+      els.card.classList.remove('hidden');
+      els.summaryView.classList.add('hidden');
+
+      const c = queue[idx];
+      els.progressFill.style.width = `${Math.round((idx / total) * 100)}%`;
+      els.progressText.textContent = `${idx + 1} / ${total}`;
+
+      els.cardMeta.innerHTML = `
+        <span class="badge badge-course">${c.course}</span>
+        <span class="badge badge-mode">${c.mode}</span>
+        ${c.due ? `<span class="badge badge-due">${c.due}</span>` : ''}
+      `;
+      els.cardSubskill.textContent = c.id;
+      els.cardQuestion.innerHTML = c.q;
+      els.cardAnswer.innerHTML = c.a;
+
+      if (c.shield) {
+        els.cardShield.innerHTML = `<strong>Shield:</strong> ${c.shield}`;
+        els.cardShield.classList.remove('hidden');
+      } else {
+        els.cardShield.classList.add('hidden');
+      }
+
+      revealed = false;
+      els.answerBox.classList.add('hidden');
+      els.tapHint.classList.remove('hidden');
+
+      els.actionBar.innerHTML = `<button class="btn-reveal" id="revealBtn">Reveal Answer</button>`;
+      document.getElementById('revealBtn').onclick = reveal;
+
+      renderMath(els.card);
+    }
+
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      els.answerBox.classList.remove('hidden');
+      els.tapHint.classList.add('hidden');
+      els.actionBar.innerHTML = `
+        <button class="btn-grade btn-miss" data-score="1">Missed<small>1 / Reset</small></button>
+        <button class="btn-grade btn-shaky" data-score="3">Shaky<small>3 / Slow</small></button>
+        <button class="btn-grade btn-cold" data-score="4">Cold<small>4 / &lt;10s</small></button>
+      `;
+      els.actionBar.querySelectorAll('.btn-grade').forEach(btn => {
+        btn.onclick = () => grade(Number(btn.dataset.score));
+      });
+      renderMath(els.answerBox);
+    }
+
+    function grade(score) {
+      const c = queue[idx];
+      results.push({ id: c.id, course: c.course, mode: c.mode, score, ts: new Date().toISOString() });
+      idx++;
+      saveState();
+      renderCard();
+    }
+
+    function showSummary() {
+      els.progressFill.style.width = '100%';
+      els.progressText.textContent = `${queue.length} / ${queue.length}`;
+      els.card.classList.add('hidden');
+      els.actionBar.innerHTML = '';
+      els.summaryView.classList.remove('hidden');
+
+      els.sumCold.textContent = results.filter(r => r.score === 4).length;
+      els.sumShaky.textContent = results.filter(r => r.score === 3).length;
+      els.sumMiss.textContent = results.filter(r => r.score === 1).length;
+    }
+
+    function buildHandoffText() {
+      const date = new Date().toISOString().slice(0, 10);
+      const lines = [`DymWalk Session (${date}) — Filter: ${activeFilter}`];
+      results.forEach(r => {
+        const tag = r.score === 4 ? 'COLD(4)' : r.score === 3 ? 'SHAKY(3)' : 'MISSED(1)';
+        lines.push(`- [${tag}] ${r.course} | ${r.id}`);
+      });
+      return lines.join('\n');
+    }
+
+    async function copyLog() {
+      if (!results.length) {
+        alert('No graded cards yet in this session.');
+        return;
+      }
+      const text = buildHandoffText();
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Copied handoff log! Paste it to Antigravity for study-handoff.');
+      } catch {
+        prompt('Copy this handoff log:', text);
+      }
+    }
+
+    function speakCurrent() {
+      if (!('speechSynthesis' in window) || idx >= queue.length) return;
+      window.speechSynthesis.cancel();
+      const c = queue[idx];
+      const raw = (revealed ? c.a : c.q).replace(/\$+/g, '').replace(/<[^>]+>/g, ' ');
+      const utter = new SpeechSynthesisUtterance(raw);
+      utter.rate = 1.02;
+      window.speechSynthesis.speak(utter);
+    }
+
+    els.card.onclick = () => { if (!revealed) reveal(); };
+    els.speakBtn.onclick = speakCurrent;
+    els.exportBtn.onclick = copyLog;
+    els.copySummaryBtn.onclick = copyLog;
+    els.resetBtn.onclick = () => {
+      idx = 0; results = []; saveState(); renderCard();
+    };
+    els.restartBtn.onclick = () => {
+      const missedIds = new Set(results.filter(r => r.score < 4).map(r => r.id));
+      if (missedIds.size > 0) queue = queue.filter(c => missedIds.has(c.id));
+      idx = 0; results = []; saveState(); renderCard();
+    };
+
+    async function init() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+      const res = await fetch('./deck.json');
+      deck = await res.json();
+      const saved = loadState();
+      if (saved && saved.activeFilter && FILTERS.includes(saved.activeFilter)) {
+        activeFilter = saved.activeFilter;
+        results = saved.results || [];
+        buildQueue();
+        idx = Math.min(saved.idx || 0, queue.length);
+      } else {
+        buildQueue();
+      }
+      renderFilters();
+      renderCard();
+    }
+
+    init();
+  </script>
+</body>
+</html>
