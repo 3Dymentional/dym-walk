@@ -72,8 +72,10 @@
 
     .top-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .icon-btn {
@@ -81,13 +83,19 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.8rem;
+      padding: 6px 9px;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+    }
+
+    .icon-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     .icon-btn:disabled {
@@ -335,6 +343,162 @@
       cursor: pointer;
     }
 
+    .progress-dropdown {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 70dvh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.15s ease;
+    }
+
+    .dropdown-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .dropdown-title {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .course-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .course-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .course-btn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .course-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .course-stats {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 5px;
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .subskill-list {
+      border-top: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.55);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 42dvh;
+      overflow-y: auto;
+    }
+
+    .module-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .subskill-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.55);
+    }
+
+    .subskill-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .subskill-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .lvl-pill {
+      flex-shrink: 0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .lvl-high { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+    .lvl-mid { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .lvl-low { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
+    .lvl-stale { background: rgba(239, 68, 68, 0.2); color: #fca5a5; margin-left: 4px; }
+
+    .subskill-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
     .hidden { display: none !important; }
     .katex { font-size: 1.02em; }
 
@@ -349,6 +513,10 @@
     <header>
       <div class="brand">Dym<span>Walk</span></div>
       <div class="top-actions">
+        <button class="icon-btn" id="progressBtn" title="Class & subskill progress" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Progress</span>
+        </button>
         <button class="icon-btn" id="speakBtn" title="Read aloud">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
           <span>Read</span>
@@ -363,6 +531,8 @@
         </button>
       </div>
     </header>
+
+    <section class="progress-dropdown hidden" id="progressDropdown" aria-label="Class progress"></section>
 
     <div class="filters" id="filters"></div>
 
@@ -411,6 +581,9 @@
     const STORAGE_KEY = 'dym_walk_state_v2';
 
     let deck = [];
+    let progressData = null;
+    let progressOpen = false;
+    let expandedCourse = null;
     let activeFilter = 'All';
     let sessions = {};
     let queue = [];
@@ -420,6 +593,8 @@
     let results = [];
 
     const els = {
+      progressBtn: document.getElementById('progressBtn'),
+      progressDropdown: document.getElementById('progressDropdown'),
       filters: document.getElementById('filters'),
       progressFill: document.getElementById('progressFill'),
       progressText: document.getElementById('progressText'),
@@ -703,7 +878,156 @@
       renderCard();
     }
 
+    function escHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function levelColor(level) {
+      if (level >= 4) return 'var(--green)';
+      if (level >= 2) return 'var(--amber)';
+      return 'var(--muted)';
+    }
+
+    function levelBadgeClass(level) {
+      if (level >= 4) return 'lvl-high';
+      if (level >= 2) return 'lvl-mid';
+      return 'lvl-low';
+    }
+
+    function renderProgressDropdown() {
+      const dd = els.progressDropdown;
+      if (!progressOpen) {
+        dd.classList.add('hidden');
+        els.progressBtn.classList.remove('active');
+        els.progressBtn.setAttribute('aria-expanded', 'false');
+        return;
+      }
+
+      dd.classList.remove('hidden');
+      els.progressBtn.classList.add('active');
+      els.progressBtn.setAttribute('aria-expanded', 'true');
+
+      if (!progressData || !Array.isArray(progressData.courses)) {
+        dd.innerHTML = `
+          <div class="dropdown-header">
+            <span class="dropdown-title">Class Progress</span>
+            <span>Unavailable offline</span>
+          </div>
+          <div style="font-size:0.82rem;color:var(--muted);padding:4px 0;">
+            Run <code>compile_memory.py</code> and refresh to load class &amp; subskill progress.
+          </div>
+        `;
+        return;
+      }
+
+      const orderMap = new Map(BASE_COURSES.map((c, i) => [c, i]));
+      const sortedCourses = [...progressData.courses].sort((a, b) => {
+        const ia = orderMap.has(a.name) ? orderMap.get(a.name) : 99;
+        const ib = orderMap.has(b.name) ? orderMap.get(b.name) : 99;
+        return ia - ib || a.name.localeCompare(b.name);
+      });
+
+      const headerHtml = `
+        <div class="dropdown-header">
+          <span class="dropdown-title">Class Progress</span>
+          <span>${escHtml(progressData.compiledAt || '')}</span>
+        </div>
+      `;
+
+      const coursesHtml = sortedCourses.map(course => {
+        const isExpanded = expandedCourse === course.name;
+        const pct = course.totalSkills ? Math.round((course.avgLevel / 5) * 100) : 0;
+        const barColor = levelColor(course.avgLevel);
+        const staleTag = course.staleCount > 0
+          ? `<span class="lvl-pill lvl-stale">${course.staleCount} Stale</span>`
+          : '';
+
+        let subskillsHtml = '';
+        if (isExpanded) {
+          let lastMod = null;
+          const rows = (course.skills || []).map(sk => {
+            let modHeader = '';
+            if (sk.module && sk.module !== lastMod) {
+              lastMod = sk.module;
+              modHeader = `<div class="module-label">${escHtml(sk.module)}</div>`;
+            }
+            const skPct = Math.round(((sk.level || 0) / 5) * 100);
+            const staleBadge = sk.stale ? `<span class="lvl-pill lvl-stale">Stale</span>` : '';
+            const fsrsInfo = sk.rText && sk.rText !== '—'
+              ? `R ${escHtml(sk.rText)} · Due ${escHtml(sk.due)}`
+              : `Due ${escHtml(sk.due || 'Queued')}`;
+            return `
+              ${modHeader}
+              <div class="subskill-row">
+                <div class="subskill-row-top">
+                  <span class="subskill-title">${escHtml(sk.title)}</span>
+                  <span>
+                    <span class="lvl-pill ${levelBadgeClass(sk.level)}">${sk.level}/5 ${escHtml(sk.label)}</span>${staleBadge}
+                  </span>
+                </div>
+                <div class="subskill-meta">
+                  <span>${escHtml(sk.id)}</span>
+                  <span>${fsrsInfo}</span>
+                </div>
+                <div class="mini-bar">
+                  <div class="mini-bar-fill" style="width:${skPct}%;background:${levelColor(sk.level)};"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          subskillsHtml = `<div class="subskill-list">${rows || '<div style="font-size:0.8rem;color:var(--muted);">No subskills yet.</div>'}</div>`;
+        }
+
+        return `
+          <div class="course-item">
+            <button class="course-btn" data-course="${escHtml(course.name)}" aria-expanded="${isExpanded}">
+              <div class="course-btn-top">
+                <span class="course-name">${isExpanded ? '▾' : '▸'} ${escHtml(course.name)}</span>
+                <span class="course-stats">
+                  <span>Avg ${course.avgLevel.toFixed(1)}/5 · ${course.examReady}/${course.totalSkills} Ready</span>
+                  ${staleTag}
+                </span>
+              </div>
+              <div class="mini-bar">
+                <div class="mini-bar-fill" style="width:${pct}%;background:${barColor};"></div>
+              </div>
+            </button>
+            ${subskillsHtml}
+          </div>
+        `;
+      }).join('');
+
+      dd.innerHTML = headerHtml + coursesHtml;
+      dd.querySelectorAll('.course-btn').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const name = btn.dataset.course;
+          expandedCourse = (expandedCourse === name) ? null : name;
+          renderProgressDropdown();
+        };
+      });
+    }
+
+    function toggleProgressDropdown(forceState) {
+      progressOpen = typeof forceState === 'boolean' ? forceState : !progressOpen;
+      renderProgressDropdown();
+    }
+
     els.card.onclick = () => { if (!revealed) reveal(); };
+    els.progressBtn.onclick = (e) => {
+      e.stopPropagation();
+      toggleProgressDropdown();
+    };
+    document.addEventListener('click', (e) => {
+      if (progressOpen && !els.progressDropdown.contains(e.target) && e.target !== els.progressBtn) {
+        toggleProgressDropdown(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && progressOpen) toggleProgressDropdown(false);
+    });
     els.speakBtn.onclick = speakCurrent;
     els.exportBtn.onclick = copyLog;
     els.copySummaryBtn.onclick = copyLog;
@@ -735,8 +1059,14 @@
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
-      const res = await fetch('./deck.json');
-      deck = await res.json();
+      const [deckRes, progRes] = await Promise.all([
+        fetch('./deck.json'),
+        fetch('./progress.json').catch(() => null)
+      ]);
+      deck = await deckRes.json();
+      if (progRes && progRes.ok) {
+        try { progressData = await progRes.json(); } catch { progressData = null; }
+      }
       buildFilters();
       const saved = loadState();
       if (saved && saved.sessions) {

@@ -1,8 +1,9 @@
-const CACHE_NAME = 'dym-walk-v5';
+const CACHE_NAME = 'dym-walk-v6';
 const ASSETS = [
   './',
   './index.html',
   './deck.json',
+  './progress.json',
   './manifest.json',
   'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
   'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
