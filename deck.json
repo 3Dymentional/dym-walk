@@ -779,5 +779,600 @@
     "due": "PyGameInputsAndDesign",
     "q": "Why does Model-View separation make a PyGame or GUI application much easier to unit-test with <code>unittest</code>?",
     "a": "Because all game rules and state transitions live in the pure-Python Model class, which can be tested without opening a display window or faking mouse events."
+  },
+  {
+    "id": "thermo.p1_system_types",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P1: Basics",
+    "q": "How do closed, open (control volume), and isolated systems differ in boundary crossings?",
+    "a": "• <strong>Closed (Control Mass):</strong> Fixed mass; energy ($Q, W$) can cross.<br>• <strong>Open (Control Volume):</strong> Both mass and energy can cross.<br>• <strong>Isolated:</strong> Neither mass nor energy crosses."
+  },
+  {
+    "id": "thermo.p1_intensive_extensive",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P1: Basics",
+    "q": "How do intensive and extensive properties behave if you cut a uniform system in half?",
+    "a": "• <strong>Intensive</strong> ($T, P, \\rho, v, u, h, s$): Unchanged (scale-independent).<br>• <strong>Extensive</strong> ($m, V, U, H, S, E$): Cut in half (scale-dependent)."
+  },
+  {
+    "id": "thermo.p1_state_postulate_dome",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P1: Basics",
+    "q": "Why do $T$ and $P$ fail to fix the state inside a saturated liquid-vapor mixture despite the State Postulate?",
+    "a": "Inside the dome, boiling couples temperature and pressure via $T = T_{\\text{sat}}(P)$, so $(T, P)$ are dependent and count as only <strong>1</strong> independent property; you need a second independent property like $v, u, h, s$, or $x$."
+  },
+  {
+    "id": "thermo.p1_manometer_walking",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P1: Basics",
+    "q": "What are the sign and jump rules for the Manometer Walking Method ($\\text{kPa}$)?",
+    "a": "• Moving <strong>DOWN</strong> a liquid column: <strong>add</strong> $+\\frac{\\rho g h}{1000}$.<br>• Moving <strong>UP</strong> a liquid column: <strong>subtract</strong> $-\\frac{\\rho g h}{1000}$.<br>• <strong>Horizontal jump:</strong> $\\Delta P = 0$ only across the same continuous resting fluid ($\\Delta P_{\\text{gas}} \\approx 0$)."
+  },
+  {
+    "id": "thermo.p1_piston_equilibrium",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P1: Basics",
+    "q": "In a vertical piston-cylinder equilibrium FBD, what is the exact formula for $P_{\\text{gas}}$ and the lift-off condition from stops?",
+    "a": "$P_{\\text{gas}} = P_{\\text{atm}} + \\frac{m_p g}{A \\cdot 1000} - \\frac{N_{\\text{stops}}}{A \\cdot 1000}$ [kPa].<br>At the exact instant the piston lifts off stops, set $N_{\\text{stops}} = 0$.",
+    "shield": "bug.final_inversion: Always DIVIDE $m_p g$ by area $A$ (never multiply $m_p g \\cdot A$), and use internal $P_1$—not $P_{\\text{atm}}$—in $m = P_1 V_1 / (RT_1)$."
+  },
+  {
+    "id": "thermo.p1_unit_conversions",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P1: Basics",
+    "q": "What are the four mandatory Thermo unit anchors for $P$, $V$, $T$, and energy?",
+    "a": "• $1\\text{ bar} = 100\\text{ kPa}$, $\\;1\\text{ kPa}\\cdot\\text{m}^3 = 1\\text{ kJ}$, $\\;1\\text{ bar}\\cdot\\text{m}^3 = 100\\text{ kJ}$.<br>• $1\\text{ L} = 10^{-3}\\text{ m}^3$ (write in scientific notation!).<br>• $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$."
+  },
+  {
+    "id": "thermo.p1_gage_vacuum_pressure",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P1: Basics",
+    "q": "How do gage pressure $P_{\\text{gage}}$ and vacuum pressure $P_{\\text{vac}}$ convert to absolute pressure $P_{\\text{abs}}$?",
+    "a": "• $P_{\\text{abs}} = P_{\\text{atm}} + P_{\\text{gage}}$ (above atmospheric).<br>• $P_{\\text{abs}} = P_{\\text{atm}} - P_{\\text{vac}}$ (below atmospheric; $P_{\\text{vac}} = -P_{\\text{gage}}$)."
+  },
+  {
+    "id": "thermo.p2_phase_id_tables",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P2: Pure Sub",
+    "q": "Given $(T, P)$ for water or R-134a, how do you identify Compressed Liquid vs. Superheated Vapor?",
+    "a": "• <strong>Compressed Liquid:</strong> $P > P_{\\text{sat}}(T)$ or $T < T_{\\text{sat}}(P)$.<br>• <strong>Superheated Vapor:</strong> $P < P_{\\text{sat}}(T)$ or $T > T_{\\text{sat}}(P)$."
+  },
+  {
+    "id": "thermo.p2_quality_vs_vf",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P2: Pure Sub",
+    "q": "Why is liquid volume fraction $VF_{\\text{liq}} = V_f / V_{\\text{total}}$ NOT equal to $1 - x$?",
+    "a": "Quality $x = m_g / m_{\\text{total}}$ is a <strong>mass</strong> fraction, and vapor has a much larger specific volume ($v_g \\gg v_f$), so even a tiny vapor mass ($x = 0.05$) can occupy almost the entire tank volume."
+  },
+  {
+    "id": "thermo.p2_rigid_tank_vc",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P2: Pure Sub",
+    "q": "When heating a two-phase mixture in a rigid tank ($v = v_1 = \\text{const}$), how does $v_1$ relative to critical $v_c$ determine which phase disappears?",
+    "a": "• If $v_1 > v_c$: vertical path hits saturated vapor $v_g(P_2) = v_1$ $\\implies$ <strong>liquid disappears</strong> ($x_2 = 1$).<br>• If $v_1 < v_c$: path hits saturated liquid $v_f(P_2) = v_1$ $\\implies$ <strong>vapor disappears</strong> ($x_2 = 0$).",
+    "shield": "bug.row_ic_transcription: Evaluate $u_2$ at the NEW $(P_2, T_2)$ where $v_g$ or $v_f$ equals $v_1$—never reuse $P_1$ or $T_1$!"
+  },
+  {
+    "id": "thermo.p2_incompressible_liq",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P2: Pure Sub",
+    "q": "When compressed liquid tables are unavailable at $(T, P)$, how do you approximate $v$, $u$, and $h$?",
+    "a": "$v(T, P) \\approx v_f(T)$, $\\;u(T, P) \\approx u_f(T)$,<br>$h(T, P) \\approx h_f(T) + v_f(T)[P - P_{\\text{sat}}(T)]$ (with $P$ in kPa)."
+  },
+  {
+    "id": "thermo.p2_water_pt_anomaly",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P2: Pure Sub",
+    "q": "Why does water's melting/fusion line on a $P$-$T$ diagram have a negative slope ($dP/dT < 0$)?",
+    "a": "Water expands upon freezing ($v_{\\text{ice}} > v_{\\text{liquid}}$), so increasing pressure favors the denser liquid phase and causes ice to melt at a lower temperature."
+  },
+  {
+    "id": "thermo.p2_triple_vs_critical",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P2: Pure Sub",
+    "q": "How do the Triple Point and Critical Point differ physically and on a $P$-$T$ diagram?",
+    "a": "• <strong>Triple Point:</strong> Solid, liquid, and vapor coexist in equilibrium (a point on $P$-$T$, a line on $P$-$v$/$T$-$v$).<br>• <strong>Critical Point:</strong> Peak of the saturation dome where liquid and vapor become indistinguishable ($v_f = v_g$)."
+  },
+  {
+    "id": "thermo.p2_compressibility_z",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P2: Pure Sub",
+    "q": "When is the ideal-gas assumption ($Z \\approx 1$) valid vs. catastrophically wrong on the generalized compressibility chart?",
+    "a": "Valid at low reduced pressure ($P_R < 0.05$) or high reduced temperature ($T_R > 2.0$, with $T$ in K).<br>Near the critical point ($P_R \\approx 1, T_R \\approx 1$), $Z_c \\approx 0.27$—giving ~70% error if modeled as an ideal gas."
+  },
+  {
+    "id": "thermo.p3_work_path_function",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P3: Work",
+    "q": "Why is boundary work $W_b = \\int P\\,dV$ a path function rather than a state property like $U$?",
+    "a": "Because $W_b$ equals the geometric area under the process curve on a $P$-$V$ diagram—different paths connecting the same endpoints $(P_1,V_1)$ and $(P_2,V_2)$ enclose different areas."
+  },
+  {
+    "id": "thermo.p3_polytropic_n1_trap",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P3: Work",
+    "q": "When does the polytropic work formula $W_b = \\frac{P_2 V_2 - P_1 V_1}{1 - n}$ fail, and what replaces it?",
+    "a": "At $n = 1$ (isothermal ideal gas, $PV = C$), the denominator $1 - n = 0$ causes division by zero.<br>You must switch to $W_b = P_1 V_1 \\ln(V_2 / V_1)$."
+  },
+  {
+    "id": "thermo.p3_polytropic_special_n",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P3: Work",
+    "q": "Which standard thermodynamic processes correspond to polytropic exponents $n = 0$, $n = 1$, $n = k$, and $n = \\infty$?",
+    "a": "• $n = 0$: Isobaric ($P = C$).<br>• $n = 1$: Isothermal ($T = C$ ideal gas).<br>• $n = k$: Isentropic / rev. adiabatic ($Pv^k = C$).<br>• $n = \\infty$: Isochoric ($V = C$)."
+  },
+  {
+    "id": "thermo.p3_linear_spring_work",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P3: Work",
+    "q": "Why does compressing or expanding against a linear spring produce a trapezoid area on the $P$-$V$ diagram?",
+    "a": "Because spring force $F = kx$ makes gas pressure vary linearly with volume ($P(V) = P_1 + C(V - V_1)$), so $\\int P\\,dV$ is simply the trapezoid $P_{\\text{avg}}\\Delta V = \\frac{P_1 + P_2}{2}(V_2 - V_1)$."
+  },
+  {
+    "id": "thermo.p3_sudden_compression_trap",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P3: Work",
+    "q": "How does sudden unrestrained adiabatic compression by a dropped weight differ from gradual quasi-equilibrium compression?",
+    "a": "The opposing external pressure jumps immediately to $P_2 = \\text{const}$, so work is the rectangle $W_b = P_2(V_2 - V_1)$ (not a trapezoid or $PV^k$), giving $m c_p T_2 = m c_v T_1 + P_2 V_1$.",
+    "shield": "bug.sudden_compression: Never use $\\frac{P_1+P_2}{2}\\Delta V$ or $Pv^k = C$ when a weight/pressure is suddenly applied."
+  },
+  {
+    "id": "thermo.p3_free_expansion",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P3: Work",
+    "q": "Why is $\\Delta U = 0$ during adiabatic free expansion of a gas into an evacuated chamber?",
+    "a": "With zero opposing external pressure ($P_{\\text{ext}} = 0$), boundary work is $W = 0$, and with insulation $Q = 0$, so the First Law gives $\\Delta U = Q - W = 0$ (meaning $T_2 = T_1$ for an ideal gas)."
+  },
+  {
+    "id": "thermo.p4_first_law_sign",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P4: 1st Law",
+    "q": "Under the standard sign convention ($Q_{\\text{in}} > 0$, $W_{\\text{by}} > 0$), what is the closed-system First Law solved for $Q$?",
+    "a": "$\\Delta E = \\Delta U + \\Delta KE + \\Delta PE = Q - W$.<br>For stationary systems: $\\Delta U = Q - W_b \\implies Q = \\Delta U + W_b$.",
+    "shield": "bug.sign_isolation: Watch the PLUS sign when isolating $Q = \\Delta U + W_b$ (never write $\\Delta U - W_b$)."
+  },
+  {
+    "id": "thermo.p4_enthalpy_isobaric",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P4: 1st Law",
+    "q": "Why does closed-system constant-pressure heat transfer collapse to $Q = \\Delta H$?",
+    "a": "At constant $P$, boundary work is $W_b = P(V_2 - V_1) = \\Delta(PV)$, so $Q = \\Delta U + \\Delta(PV) = \\Delta(U + PV) = \\Delta H$."
+  },
+  {
+    "id": "thermo.p4_joules_law",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P4: 1st Law",
+    "q": "Why does $\\Delta u = c_v \\Delta T$ hold for ANY constant-$c_v$ ideal-gas process—even an isobaric or irreversible one?",
+    "a": "By Joule's Law, ideal-gas $u(T)$ and $h(T)$ depend ONLY on temperature and are state properties, so $\\Delta u = \\int c_v\\,dT$ depends solely on $T_1$ and $T_2$, never on the process path."
+  },
+  {
+    "id": "thermo.p4_specific_heat_identities",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P4: 1st Law",
+    "q": "State the ideal-gas specific heat relations linking $c_p$, $c_v$, $R$, and $k$.",
+    "a": "$c_p - c_v = R$, $\\quad k \\equiv \\frac{c_p}{c_v}$,<br>$c_v = \\frac{R}{k - 1}$, $\\quad c_p = \\frac{k R}{k - 1}$."
+  },
+  {
+    "id": "thermo.p4_cycle_loop_direction",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P4: 1st Law",
+    "q": "On a $P$-$V$ diagram, how do clockwise vs. counter-clockwise closed cycles differ?",
+    "a": "• <strong>Clockwise:</strong> $W_{\\text{net}} > 0 \\implies$ Power cycle (heat engine).<br>• <strong>Counter-clockwise:</strong> $W_{\\text{net}} < 0 \\implies$ Refrigeration or heat pump cycle."
+  },
+  {
+    "id": "thermo.p4_cycle_performance_cop",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P4: 1st Law",
+    "q": "State the performance ratios $\\eta$ (power), $\\beta$ (refrigerator), and $\\gamma$ (heat pump), plus the $\\beta$-$\\gamma$ link.",
+    "a": "• $\\eta = \\frac{W_{\\text{net}}}{Q_H} = 1 - \\frac{Q_C}{Q_H}$<br>• $\\beta = \\frac{Q_C}{W_{\\text{in}}} = \\frac{Q_C}{Q_H - Q_C}$<br>• $\\gamma = \\frac{Q_H}{W_{\\text{in}}} = \\beta + 1$"
+  },
+  {
+    "id": "thermo.p4_heat_pump_accountant",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P4: 1st Law",
+    "q": "For a refrigerator or heat pump cycle, what is the Accountant Energy Flux equation linking $Q_H$, $Q_C$, and $W_{\\text{in}}$?",
+    "a": "$\\sum \\dot{E}_{\\text{in}} = \\sum \\dot{E}_{\\text{out}} \\implies \\dot{Q}_C + \\dot{W}_{\\text{in}} = \\dot{Q}_H$.<br>Therefore $\\dot{Q}_H$ is always the largest energy stream ($\\dot{Q}_H > \\dot{Q}_C$).",
+    "shield": "bug.sign_isolation: Never write $\\dot{Q}_C = \\dot{Q}_H + \\dot{W}_{\\text{in}}$; work enters the cycle and adds to heat rejected at the hot side."
+  },
+  {
+    "id": "thermo.p5_mass_flow_rate",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P5: Steady CV",
+    "q": "How do mass flow rate $\\dot{m}$, volumetric flow rate $\\dot{V}$, area $A$, velocity $V$, and specific volume $v$ relate?",
+    "a": "$\\dot{m} = \\rho A V = \\frac{A V}{v} = \\frac{\\dot{V}}{v} = \\rho \\dot{V}$ [kg/s].<br>Steady state: $\\sum \\dot{m}_{\\text{in}} = \\sum \\dot{m}_{\\text{out}}$."
+  },
+  {
+    "id": "thermo.p5_why_enthalpy_flows",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P5: Steady CV",
+    "q": "Why do flowing streams in an open control volume carry enthalpy $h = u + Pv$ instead of internal energy $u$ alone?",
+    "a": "Pushing each unit mass across a control-volume boundary requires $Pv$ of <strong>flow work</strong>; bundling $u + Pv$ into $h$ lets $\\dot{W}_{cv}$ track only shaft/electrical work."
+  },
+  {
+    "id": "thermo.p5_ke_pe_unit_trap",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P5: Steady CV",
+    "q": "When combining $h$ [kJ/kg] with velocity $V$ [m/s] or elevation $z$ [m] in an open-system energy balance, what is the exact scaling?",
+    "a": "$e = h + \\frac{V^2}{2000} + \\frac{g z}{1000}$ [kJ/kg].<br>Because $1\\text{ J/kg} = 1\\text{ m}^2/\\text{s}^2$, you must divide $\\frac{V^2}{2}$ and $gz$ by $1000$.",
+    "shield": "bug.units_scaling: Never write $h_1 = h_2 + V_2^2$; always include both the $\\frac{1}{2}$ and the $\\div 1000$ ($V^2 / 2000$)."
+  },
+  {
+    "id": "thermo.p5_nozzle_diffuser_blueprint",
+    "course": "Thermo",
+    "mode": "Typology",
+    "due": "P5: Steady CV",
+    "q": "What is the steady-state 1st Law blueprint for an adiabatic nozzle or diffuser?",
+    "a": "$\\dot{Q}_{cv} = 0$, $\\dot{W}_{cv} = 0$, $\\Delta pe \\approx 0$:<br>$h_1 + \\frac{V_1^2}{2000} = h_2 + \\frac{V_2^2}{2000}$.<br>• <strong>Nozzle:</strong> $V_2 \\gg V_1$ ($h_2 < h_1$). <strong>Diffuser:</strong> $V_2 \\ll V_1$ ($h_2 > h_1$)."
+  },
+  {
+    "id": "thermo.p5_throttling_valve",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P5: Steady CV",
+    "q": "For a throttling valve ($h_1 = h_2$, $P_2 < P_1$), why does an ideal gas stay at $T_2 = T_1$ while compressed liquid flashes/cools?",
+    "a": "For an ideal gas, $h = h(T)$ only, so $h_2 = h_1 \\implies T_2 = T_1$. For a real liquid/two-phase fluid, dropping pressure lowers $T_{\\text{sat}}(P_2)$ and converts enthalpy into partial vaporization."
+  },
+  {
+    "id": "thermo.p5_hx_and_mixing",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P5: Steady CV",
+    "q": "What is the steady-state 1st Law balance for an insulated heat exchanger or mixing chamber ($\\dot{W}_{cv} = 0$, $\\Delta ke = \\Delta pe = 0$)?",
+    "a": "$\\sum \\dot{m}_{\\text{in}} h_{\\text{in}} = \\sum \\dot{m}_{\\text{out}} h_{\\text{out}}$ (for unmixed HX streams: $\\dot{m}_A(h_{A1} - h_{A2}) = \\dot{m}_B(h_{B2} - h_{B1})$)."
+  },
+  {
+    "id": "thermo.p5_open_cp_vs_closed_cv",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P5: Steady CV",
+    "q": "Why does an adiabatic steady compressor use $w = c_p(T_2 - T_1)$ while an adiabatic closed piston uses $w = c_v(T_2 - T_1)$?",
+    "a": "The steady open compressor must also supply flow work $Pv$ at inlet and exit, so energy change is $\\Delta h = c_p\\Delta T$ rather than $\\Delta u = c_v\\Delta T$."
+  },
+  {
+    "id": "thermo.p6_transient_energy_eq",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P6: Transient",
+    "q": "State the interval mass and 1st Law energy balances for a transient control volume with constant inlet state $h_{\\text{in}}$.",
+    "a": "• <strong>Mass:</strong> $m_2 - m_1 = m_{\\text{in}} - m_{\\text{out}}$.<br>• <strong>Energy:</strong> $m_2 u_2 - m_1 u_1 = Q_{cv} - W_{cv} + m_{\\text{in}} h_{\\text{in}} - m_{\\text{out}} h_{\\text{out}}$ (neglecting $ke, pe$)."
+  },
+  {
+    "id": "thermo.p6_evacuated_charging_trap",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P6: Transient",
+    "q": "Why does an evacuated, rigid, adiabatic tank charged with a constant-$c_p$ ideal gas reach $T_2 = k T_{\\text{in}}$ instead of obeying $Pv^k = C$?",
+    "a": "Charging is irreversible (mixing/unrestrained expansion), so $Pv^k = C$ is invalid! Instead, $m_1 = 0, Q = W = 0 \\implies u_2 = h_{\\text{in}} \\implies c_v T_2 = c_p T_{\\text{in}} \\implies T_2 = k T_{\\text{in}}$.",
+    "shield": "Never use $u_{\\text{in}}$ for incoming flow, and never apply $Pv^k = C$ to transient tank charging."
+  },
+  {
+    "id": "thermo.p6_nonempty_tank_charging",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P6: Transient",
+    "q": "When charging a non-empty rigid adiabatic tank ($m_1 > 0$) from a supply line, how do you express $m_{\\text{in}}$ and why is $T_2 < k T_{\\text{in}}$?",
+    "a": "Substitute $m_{\\text{in}} = m_2 - m_1$ directly into $m_2 u_2 - m_1 u_1 = (m_2 - m_1) h_{\\text{in}}$; the initial mass $m_1$ dilutes the incoming flow work, pulling $T_2$ below $k T_{\\text{in}}$."
+  },
+  {
+    "id": "thermo.p6_tank_discharging",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P6: Transient",
+    "q": "When a pressurized tank vents to the atmosphere, why can't you plug a single constant $h_{\\text{out}}$ into $m_2 u_2 - m_1 u_1 = -m_{\\text{out}} h_{\\text{out}}$ unless approximated?",
+    "a": "As the tank empties, the gas remaining inside cools and expands, so the exiting enthalpy $h_{\\text{out}}(t)$ drops continuously (requiring $h_{\\text{avg}}$ or modeling the remaining mass as isentropic)."
+  },
+  {
+    "id": "thermo.p6_series_units_split",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P6: Transient",
+    "q": "What are the two most common multi-device bookkeeping traps when linking turbines, pumps, and heat exchangers?",
+    "a": "1. Mixing $\\text{kg/min}$ with $\\text{kW}$ ($\\text{kJ/s}$)—always convert $\\dot{m} \\to \\text{kg/s}$.<br>2. Forgetting extraction splits where $\\dot{m}_{\\text{boiler}} = \\dot{m}_1 + \\dot{m}_2$."
+  },
+  {
+    "id": "thermo.p7_kelvin_vs_clausius",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P7: 2nd Law",
+    "q": "What does each classical 2nd Law statement prohibit?",
+    "a": "• <strong>Kelvin-Planck:</strong> No power cycle can convert 100% of $Q_H$ to $W_{\\text{net}}$ with one reservoir ($\\eta < 1$, must reject $Q_C > 0$).<br>• <strong>Clausius:</strong> Heat cannot flow spontaneously from cold to hot without work input ($\\beta, \\gamma < \\infty$)."
+  },
+  {
+    "id": "thermo.p7_irreversibility_sources",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P7: 2nd Law",
+    "q": "Name the three primary physical sources of thermodynamic irreversibility in MAE 91.",
+    "a": "1. Friction (mechanical or viscous fluid friction).<br>2. Unrestrained / free expansion or spontaneous mixing.<br>3. Heat transfer across a finite temperature difference $\\Delta T$."
+  },
+  {
+    "id": "thermo.p7_internal_vs_total_rev",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P7: 2nd Law",
+    "q": "How can a system be internally reversible ($S_{\\text{gen,sys}} = 0$) yet still generate entropy globally ($S_{\\text{gen,total}} > 0$)?",
+    "a": "All irreversibilities inside the system boundary are zero, but heat transfer still occurs across a finite temperature difference $\\Delta T$ between the boundary and an external reservoir."
+  },
+  {
+    "id": "thermo.p7_carnot_bounds",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P7: 2nd Law",
+    "q": "State the Carnot upper bounds for $\\eta_{\\text{max}}$ (engine), $\\beta_{\\text{max}}$ (refrigerator), and $\\gamma_{\\text{max}}$ (heat pump).",
+    "a": "$\\eta_{\\text{Carnot}} = 1 - \\frac{T_C}{T_H}$, $\\quad \\beta_{\\text{Carnot}} = \\frac{T_C}{T_H - T_C}$, $\\quad \\gamma_{\\text{Carnot}} = \\frac{T_H}{T_H - T_C}$."
+  },
+  {
+    "id": "thermo.p7_kelvin_scale_trap",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P7: 2nd Law",
+    "q": "What breaks if you plug degrees Celsius into Carnot efficiency $1 - \\frac{T_C}{T_H}$ or Clausius $\\sum \\frac{Q_k}{T_k}$?",
+    "a": "Temperature ratios and $\\frac{Q}{T}$ are defined on the absolute Kelvin thermodynamic scale; using $^\\circ\\text{C}$ destroys the ratio and blows up near $0^\\circ\\text{C}$."
+  },
+  {
+    "id": "thermo.p7_clausius_inequality",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P7: 2nd Law",
+    "q": "In the Clausius Inequality $\\sum \\frac{Q_k}{T_{b,k}} = -\\sigma_{\\text{cyc}}$, what do values $< 0$, $= 0$, and $> 0$ diagnose?",
+    "a": "• $< 0$ ($\\sigma_{\\text{cyc}} > 0$): <strong>Irreversible</strong> (possible).<br>• $= 0$ ($\\sigma_{\\text{cyc}} = 0$): <strong>Reversible</strong> (ideal limit).<br>• $> 0$ ($\\sigma_{\\text{cyc}} < 0$): <strong>Impossible</strong> (violates 2nd Law).",
+    "shield": "bug.arithmetic_chain_rush: Use $Q_k > 0$ IN and $Q_k < 0$ OUT, and double-check the final arithmetic sign of $\\frac{Q_H}{T_H} - \\frac{|Q_C|}{T_C}$!"
+  },
+  {
+    "id": "thermo.p8_state_property_intuition",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P8: Entropy",
+    "q": "Why can you compute $\\Delta s = s_2 - s_1$ for an irreversible process using formulas derived along a reversible path?",
+    "a": "Entropy $S$ is a <strong>state property</strong> (exact differential), so $s_2 - s_1$ depends solely on the equilibrium end states 1 and 2, regardless of whether the real process was reversible or irreversible."
+  },
+  {
+    "id": "thermo.p8_entropy_def_inequality",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P8: Entropy",
+    "q": "Why is $dS = \\frac{\\delta Q}{T}$ FALSE for an irreversible process?",
+    "a": "Irreversibilities generate internal entropy ($\\delta S_{\\text{gen}} > 0$), so $dS = \\left(\\frac{\\delta Q}{T}\\right)_b + \\delta S_{\\text{gen}} > \\frac{\\delta Q}{T}$."
+  },
+  {
+    "id": "thermo.p8_ts_diagram_area",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P8: Entropy",
+    "q": "What does the area $\\int_1^2 T\\,ds$ under a $T$-$s$ curve represent, and when does it equal heat transfer $q$?",
+    "a": "It equals heat transfer $q_{\\text{rev}} = \\int T\\,ds$ <strong>only</strong> for an internally reversible process; for an irreversible process, $q < \\int T\\,ds$ because part of $T\\,ds$ comes from $S_{\\text{gen}}$."
+  },
+  {
+    "id": "thermo.p8_tds_relations",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P8: Entropy",
+    "q": "State the two universal $T\\,ds$ equations valid between any two equilibrium states of a simple compressible substance.",
+    "a": "• $T\\,ds = du + P\\,dv \\implies ds = \\frac{du}{T} + \\frac{P}{T}\\,dv$<br>• $T\\,ds = dh - v\\,dP \\implies ds = \\frac{dh}{T} - \\frac{v}{T}\\,dP$"
+  },
+  {
+    "id": "thermo.p8_ideal_gas_table_a22",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P8: Entropy",
+    "q": "How do you compute $s_2 - s_1$ for an ideal gas with variable $c_p(T)$ using Table A-22 ($s^\\circ$)?",
+    "a": "$s_2 - s_1 = s^\\circ(T_2) - s^\\circ(T_1) - R \\ln\\!\\left(\\frac{P_2}{P_1}\\right)$.",
+    "shield": "bug.sign_isolation: Never drop the $-R \\ln(P_2/P_1)$ pressure term unless $P_2 = P_1$!"
+  },
+  {
+    "id": "thermo.p8_ideal_gas_const_c_signs",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P8: Entropy",
+    "q": "State both constant-specific-heat ideal-gas $\\Delta s$ formulas, watching the $R\\ln$ signs.",
+    "a": "• $s_2 - s_1 = c_v \\ln\\!\\left(\\frac{T_2}{T_1}\\right) + R \\ln\\!\\left(\\frac{v_2}{v_1}\\right)$ (PLUS with $v_2/v_1$)<br>• $s_2 - s_1 = c_p \\ln\\!\\left(\\frac{T_2}{T_1}\\right) - R \\ln\\!\\left(\\frac{P_2}{P_1}\\right)$ (MINUS with $P_2/P_1$)"
+  },
+  {
+    "id": "thermo.p8_incompressible_ds",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P8: Entropy",
+    "q": "What is the entropy change $\\Delta s$ for an incompressible solid or liquid with constant specific heat $c$?",
+    "a": "$dv \\approx 0 \\implies s_2 - s_1 = c \\ln\\!\\left(\\frac{T_2}{T_1}\\right)$ (with $T$ strictly in Kelvin!)."
+  },
+  {
+    "id": "thermo.p9_adiabatic_vs_isentropic",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P9: Isentropic",
+    "q": "Why does 'adiabatic' ($Q = 0$) NOT imply 'isentropic' ($\\Delta s = 0$)?",
+    "a": "From $\\Delta S = \\int \\frac{\\delta Q}{T} + S_{\\text{gen}}$, setting $Q = 0$ leaves $\\Delta S = S_{\\text{gen}} \\ge 0$. Isentropic requires BOTH <strong>adiabatic AND internally reversible</strong> ($S_{\\text{gen}} = 0$)."
+  },
+  {
+    "id": "thermo.p9_steam_isentropic_trap",
+    "course": "Thermo",
+    "mode": "Typology",
+    "due": "P9: Isentropic",
+    "q": "For an isentropic steam or R-134a turbine/compressor expanding to $P_2$, how do you fix state $2s$?",
+    "a": "Set $s_{2s} = s_1$ at $P_2$ in the Moran tables:<br>• If $s_f(P_2) \\le s_1 \\le s_g(P_2)$: $x_{2s} = \\frac{s_1 - s_f}{s_{fg}}$ and $h_{2s} = h_f + x_{2s} h_{fg}$.<br>• If $s_1 > s_g(P_2)$: interpolate Superheated Table.",
+    "shield": "bug.quality_boundary: NEVER apply $Pv^k = C$ or $(T_2/T_1) = (P_2/P_1)^{(k-1)/k}$ to steam or refrigerants!"
+  },
+  {
+    "id": "thermo.p9_ideal_gas_const_k",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P9: Isentropic",
+    "q": "For an isentropic ideal gas with constant $k$, what are the $T$-$P$, $T$-$v$, and $P$-$v$ power laws?",
+    "a": "$\\frac{T_2}{T_1} = \\left(\\frac{P_2}{P_1}\\right)^{\\frac{k-1}{k}} = \\left(\\frac{v_1}{v_2}\\right)^{k-1}$, $\\quad P_1 v_1^k = P_2 v_2^k$."
+  },
+  {
+    "id": "thermo.p9_table_a22_isentropic",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P9: Isentropic",
+    "q": "How do you solve an isentropic ideal-gas step using Table A-22 when $c_p(T)$ varies?",
+    "a": "Set $\\Delta s = 0$: $s^\\circ(T_2) = s^\\circ(T_1) + R \\ln\\!\\left(\\frac{P_2}{P_1}\\right)$ (or use $p_{r2} = p_{r1}\\frac{P_2}{P_1}$), then look up $T_2, h_2, u_2$."
+  },
+  {
+    "id": "thermo.p9_pump_incompressible",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P9: Isentropic",
+    "q": "Why does isentropic liquid pump work simplify to $w_{p,s} = h_{2s} - h_1 \\approx v_f(P_2 - P_1)$?",
+    "a": "From $T\\,ds = dh - v\\,dP$ with $ds = 0$ and nearly constant liquid specific volume $v \\approx v_f(P_1)$, integrating gives $\\Delta h_s = \\int v\\,dP \\approx v_f(P_2 - P_1)$ [kJ/kg for $P$ in kPa]."
+  },
+  {
+    "id": "thermo.p10_closed_entropy_balance",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P10: S_gen",
+    "q": "State the closed-system entropy balance and the 2nd Law feasibility criterion on $S_{\\text{gen}}$.",
+    "a": "$S_2 - S_1 = \\sum \\frac{Q_k}{T_{b,k}} + S_{\\text{gen}}$ ($T_b$ in K).<br>$S_{\\text{gen}} > 0$ irreversible | $S_{\\text{gen}} = 0$ rev | $S_{\\text{gen}} < 0$ impossible."
+  },
+  {
+    "id": "thermo.p10_steady_open_entropy",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P10: S_gen",
+    "q": "What is the steady-state open-system entropy rate balance?",
+    "a": "$0 = \\sum \\frac{\\dot{Q}_k}{T_{b,k}} + \\sum \\dot{m}_{\\text{in}} s_{\\text{in}} - \\sum \\dot{m}_{\\text{out}} s_{\\text{out}} + \\dot{S}_{\\text{gen}}$."
+  },
+  {
+    "id": "thermo.p10_heat_loss_sign_trap",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P10: S_gen",
+    "q": "When a steady device loses heat $|\\dot{Q}_{\\text{loss}}|$ to surroundings at $T_b$, what sign does the heat term take when isolating $\\dot{S}_{\\text{gen}}$?",
+    "a": "Heat leaving means $\\dot{Q}_k = -|\\dot{Q}_{\\text{loss}}| < 0$, so isolating $\\dot{S}_{\\text{gen}} = \\dot{m}(s_2 - s_1) - \\frac{\\dot{Q}_k}{T_b}$ <strong>adds</strong> $+\\frac{|\\dot{Q}_{\\text{loss}}|}{T_b}$."
+  },
+  {
+    "id": "thermo.p10_transient_entropy_balance",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P10: S_gen",
+    "q": "When computing $S_{\\text{gen}}$ for transient tank charging, what two terms are most commonly dropped by mistake?",
+    "a": "1. The mass-stream entropy carried in: $-m_{\\text{in}} s_{\\text{in}}$ in $S_{\\text{gen}} = m_2 s_2 - m_1 s_1 - m_{\\text{in}} s_{\\text{in}} - \\frac{Q}{T_b}$.<br>2. The $-R\\ln(P_2/P_{\\text{in}})$ term inside $s_2 - s_{\\text{in}}$."
+  },
+  {
+    "id": "thermo.p10_boundary_temp_choice",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P10: S_gen",
+    "q": "Why does $S_{\\text{gen}}$ increase if you move the system boundary outward from a hot wall ($T_{\\text{wall}}$) into the room air ($T_{\\text{room}}$)?",
+    "a": "Expanding the boundary captures the irreversible heat transfer across the finite temperature drop $(T_{\\text{wall}} - T_{\\text{room}})$ inside the system, raising $S_{\\text{gen}}$ by $Q\\left(\\frac{1}{T_{\\text{room}}} - \\frac{1}{T_{\\text{wall}}}\\right) > 0$."
+  },
+  {
+    "id": "thermo.p11_h2_always_greater_h2s",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P11: Efficiency",
+    "q": "Why is actual exit enthalpy $h_2 > h_{2s}$ for BOTH an adiabatic turbine AND an adiabatic compressor?",
+    "a": "Irreversibility forces $s_2 > s_{2s} = s_1$ at the same exit pressure $P_2$, and on an $h$-$s$ / $T$-$s$ diagram constant-pressure lines rise with entropy ($(\\partial h/\\partial s)_P = T > 0$), so $h_2 > h_{2s}$ in both devices."
+  },
+  {
+    "id": "thermo.p11_turbine_vs_compressor_eta",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P11: Efficiency",
+    "q": "Why are the numerator and denominator flipped between turbine $\\eta_T$ and compressor $\\eta_C$?",
+    "a": "• <strong>Turbine</strong> (actual produces less work): $\\eta_T = \\frac{h_1 - h_2}{h_1 - h_{2s}} \\le 1$.<br>• <strong>Compressor/Pump</strong> (actual consumes more work): $\\eta_C = \\frac{h_{2s} - h_1}{h_2 - h_1} \\le 1$.",
+    "shield": "bug.final_inversion: Always verify $\\eta \\le 1$ and $h_2 > h_{2s}$ before boxing."
+  },
+  {
+    "id": "thermo.p11_nozzle_eta",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P11: Efficiency",
+    "q": "How is nozzle isentropic efficiency $\\eta_N$ defined in terms of enthalpy and exit velocity ($V_1 \\approx 0$)?",
+    "a": "$\\eta_N = \\frac{\\Delta ke_{\\text{actual}}}{\\Delta ke_s} = \\frac{h_1 - h_2}{h_1 - h_{2s}} \\approx \\frac{V_2^2}{V_{2s}^2} \\le 1$."
+  },
+  {
+    "id": "thermo.p11_dome_check_2s",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P11: Efficiency",
+    "q": "In a steam turbine isentropic-efficiency problem, what goes wrong if you jump to superheated tables for $h_{2s}$ without checking $s_g(P_2)$?",
+    "a": "Expansion often lands inside the saturation dome ($s_1 < s_g(P_2)$), so you must compute $x_{2s} = \\frac{s_1 - s_f}{s_{fg}}$ first to get $h_{2s} = h_f + x_{2s} h_{fg}$."
+  },
+  {
+    "id": "thermo.p11_ideal_gas_const_cp_eta",
+    "course": "Thermo",
+    "mode": "L1 Recall",
+    "due": "P11: Efficiency",
+    "q": "How do turbine $\\eta_T$ and compressor $\\eta_C$ simplify for an ideal gas with constant $c_p$?",
+    "a": "$\\eta_T = \\frac{T_1 - T_2}{T_1 - T_{2s}}$, $\\quad \\eta_C = \\frac{T_{2s} - T_1}{T_2 - T_1}$ (since $c_p$ cancels)."
+  },
+  {
+    "id": "thermo.p12_propagate_actual_h2",
+    "course": "Thermo",
+    "mode": "L3 Trap",
+    "due": "P12: Synthesis",
+    "q": "After solving an irreversible turbine/compressor ($\\eta < 1$) to get $h_{2s}$ and $h_2$, which state feeds downstream heat exchangers and $\\dot{S}_{\\text{gen}}$?",
+    "a": "Always propagate the <strong>actual exit state 2</strong> ($h_2, s_2, T_2$) into downstream 1st and 2nd Law balances—state $2s$ is purely a temporary scaffold for $\\eta$."
+  },
+  {
+    "id": "thermo.p12_steady_rev_work_vdp",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P12: Synthesis",
+    "q": "Using reversible steady-flow shaft work $w_{\\text{rev}} = -\\int v\\,dP$, why does pumping water to 10 MPa take far less work than compressing steam?",
+    "a": "Liquid specific volume $v_f$ is ~100–1000× smaller than vapor $v_g$, so integrating $v\\,dP$ over the exact same pressure rise $\\Delta P$ requires orders of magnitude less shaft work."
+  },
+  {
+    "id": "thermo.p12_hx_temperature_crossover",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P12: Synthesis",
+    "q": "In an adiabatic heat exchanger, why does the 2nd Law forbid a cold stream from leaving hotter than the hot stream's inlet ($T_{c,\\text{out}} > T_{h,\\text{in}}$)?",
+    "a": "Heating the cold stream past $T_{h,\\text{in}}$ would require spontaneous heat transfer from a colder region to a hotter one, producing $\\dot{S}_{\\text{gen}} < 0$ (Clausius violation)."
+  },
+  {
+    "id": "thermo.p12_coupled_cycle_gates",
+    "course": "Thermo",
+    "mode": "Typology",
+    "due": "P12: Synthesis",
+    "q": "What are the two independent 2nd-Law sanity checks you can run on any coupled multi-device cycle problem?",
+    "a": "1. <strong>Carnot Ceiling:</strong> $\\eta_{\\text{cycle}} \\le 1 - \\frac{T_C}{T_H}$ (or COP $\\le \\text{COP}_{\\text{Carnot}}$).<br>2. <strong>Global Entropy Gate:</strong> $\\dot{S}_{\\text{gen,total}} = \\sum \\dot{S}_{\\text{gen,device}} \\ge 0$."
+  },
+  {
+    "id": "thermo.p12_lost_work_intuition",
+    "course": "Thermo",
+    "mode": "L2 Why",
+    "due": "P12: Synthesis",
+    "q": "Physically, what is the performance cost of generating entropy $\\dot{S}_{\\text{gen}} > 0$ inside a power plant or refrigeration cycle?",
+    "a": "Every unit of $\\dot{S}_{\\text{gen}}$ destroys potential work output (or adds required compressor work) proportional to $T_0 \\dot{S}_{\\text{gen}}$, pushing $\\eta$ below $\\eta_{\\text{Carnot}}$."
+  },
+  {
+    "id": "thermo.p12_master_decision_tree",
+    "course": "Thermo",
+    "mode": "Typology",
+    "due": "P12: Synthesis",
+    "q": "What is the 4-question classification blueprint before writing equations on any cumulative Thermo problem?",
+    "a": "1. <strong>System:</strong> Closed ($u$), Steady CV ($h$), Transient CV ($u_{cv}, h_{\\text{flow}}$), or Cycle?<br>2. <strong>Substance:</strong> Moran table (steam/R-134a) vs Ideal Gas vs Incompressible?<br>3. <strong>Path/Modifier:</strong> Adiabatic, Isentropic, Isobaric, Isochoric, Sudden?<br>4. <strong>Laws:</strong> Mass + 1st Law + 2nd Law ($S_{\\text{gen}} \\ge 0$)."
   }
 ]
