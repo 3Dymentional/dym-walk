@@ -1374,5 +1374,185 @@
     "due": "P12: Synthesis",
     "q": "What is the 4-question classification blueprint before writing equations on any cumulative Thermo problem?",
     "a": "1. <strong>System:</strong> Closed ($u$), Steady CV ($h$), Transient CV ($u_{cv}, h_{\\text{flow}}$), or Cycle?<br>2. <strong>Substance:</strong> Moran table (steam/R-134a) vs Ideal Gas vs Incompressible?<br>3. <strong>Path/Modifier:</strong> Adiabatic, Isentropic, Isobaric, Isochoric, Sudden?<br>4. <strong>Laws:</strong> Mass + 1st Law + 2nd Law ($S_{\\text{gen}} \\ge 0$)."
+  },
+  {
+    "id": "diffeq.laplace_form_def",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is the integral definition of the Laplace transform $\\mathcal{L}\\{f(t)\\}$?",
+    "a": "$F(s) = \\mathcal{L}\\{f(t)\\} = \\int_0^\\infty e^{-st} f(t)\\,dt$",
+    "shield": "Check convergence domain (e.g., $s > a$ for $e^{at}$, $s > 0$ for $1$ and $t^n$) so the upper limit $t \\to \\infty$ vanishes."
+  },
+  {
+    "id": "diffeq.laplace_form_const",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}\\{1\\}$ (and $\\mathcal{L}\\{c\\}$ for a constant $c$)?",
+    "a": "$\\mathcal{L}\\{1\\} = \\dfrac{1}{s}$ ($s > 0$), so $\\mathcal{L}\\{c\\} = \\dfrac{c}{s}$.",
+    "shield": "Don't confuse $\\mathcal{L}^{-1}\\{1/s\\} = 1$ with $\\mathcal{L}^{-1}\\{1\\} = \\delta(t)$!"
+  },
+  {
+    "id": "diffeq.laplace_form_power",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "For integer $n \\ge 1$, what is $\\mathcal{L}\\{t^n\\}$?",
+    "a": "$\\mathcal{L}\\{t^n\\} = \\dfrac{n!}{s^{n+1}}$ ($s > 0$).<br><strong>Quick anchor:</strong> $t \\to \\frac{1}{s^2}$, $\\;t^2 \\to \\frac{2}{s^3}$, $\\;t^3 \\to \\frac{6}{s^4}$.",
+    "shield": "When inverting $\\dfrac{1}{s^{n+1}}$, divide by $n!$ first: $\\mathcal{L}^{-1}\\left\\{\\dfrac{1}{s^{n+1}}\\right\\} = \\dfrac{t^n}{n!}$."
+  },
+  {
+    "id": "diffeq.laplace_form_exp",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}\\{e^{at}\\}$ (and $\\mathcal{L}\\{e^{-at}\\}$)?",
+    "a": "$\\mathcal{L}\\{e^{at}\\} = \\dfrac{1}{s - a}$ ($s > a$) $\\quad\\iff\\quad \\mathcal{L}\\{e^{-at}\\} = \\dfrac{1}{s + a}$.",
+    "shield": "bug.sign_isolation: Keep $(s - a)$ in exact order—never flip $s - 6$ into $6 - s$, and never leave $t$ inside the $s$-domain!"
+  },
+  {
+    "id": "diffeq.laplace_form_cos",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}\\{\\cos(\\omega t)\\}$?",
+    "a": "$\\mathcal{L}\\{\\cos(\\omega t)\\} = \\dfrac{s}{s^2 + \\omega^2}$",
+    "shield": "<strong>Memory anchor:</strong> <strong>c</strong>os has $s$ on top; <strong>s</strong>in has $\\omega$ on top."
+  },
+  {
+    "id": "diffeq.laplace_form_sin",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}\\{\\sin(\\omega t)\\}$?",
+    "a": "$\\mathcal{L}\\{\\sin(\\omega t)\\} = \\dfrac{\\omega}{s^2 + \\omega^2}$",
+    "shield": "When inverting $\\dfrac{1}{s^2 + c}$, take $\\omega = \\sqrt{c}$ (e.g., $s^2 + \\frac{3}{4} \\implies \\omega = \\frac{\\sqrt{3}}{2}$, not $\\frac{3}{4}$)!"
+  },
+  {
+    "id": "diffeq.laplace_form_first_shift",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "State the First Shift Theorem ($s$-Shift) for $\\mathcal{L}\\{e^{at} f(t)\\}$.",
+    "a": "$\\mathcal{L}\\{e^{at} f(t)\\} = F(s - a)$, $\\quad$and$\\quad \\mathcal{L}\\{e^{-at} f(t)\\} = F(s + a)$.",
+    "shield": "bug.sign_isolation: Plus $at$ in the exponent shifts $s \\to (s - a)$; minus $-at$ shifts $s \\to (s + a)$."
+  },
+  {
+    "id": "diffeq.laplace_form_shifted_cos",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}^{-1}\\left\\{\\dfrac{s + a}{(s + a)^2 + \\omega^2}\\right\\}$?",
+    "a": "$e^{-at}\\cos(\\omega t)$",
+    "shield": "Both numerator AND denominator must anchor on $(s + a)$ before inverting!"
+  },
+  {
+    "id": "diffeq.laplace_form_shifted_sin",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}^{-1}\\left\\{\\dfrac{\\omega}{(s + a)^2 + \\omega^2}\\right\\}$?",
+    "a": "$e^{-at}\\sin(\\omega t)$",
+    "shield": "If numerator is $s + b$ over $(s+a)^2+\\omega^2$, split $s+b = (s+a) + (b-a)$ and scale the sine piece by $\\frac{b-a}{\\omega}$."
+  },
+  {
+    "id": "diffeq.laplace_form_first_deriv",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}\\{x'(t)\\}$ in terms of $X(s) = \\mathcal{L}\\{x(t)\\}$?",
+    "a": "$\\mathcal{L}\\{x'(t)\\} = s X(s) - x(0)$",
+    "shield": "bug.sign_isolation: Track the minus sign on $-x(0)$ carefully when moving it across the equals sign!"
+  },
+  {
+    "id": "diffeq.laplace_form_second_deriv",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}\\{x''(t)\\}$ in terms of $X(s) = \\mathcal{L}\\{x(t)\\}$?",
+    "a": "$\\mathcal{L}\\{x''(t)\\} = s^2 X(s) - s\\,x(0) - x'(0)$",
+    "shield": "bug.row_ic_transcription: $s$ multiplies $x(0)$, NOT $x'(0)$! Watch double negatives like $-(-3) = +3$."
+  },
+  {
+    "id": "diffeq.laplace_form_convolution",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "State the Convolution Theorem for $\\mathcal{L}\\{(f * g)(t)\\} = \\mathcal{L}\\left\\{\\int_0^t f(t-\\tau)g(\\tau)\\,d\\tau\\right\\}$.",
+    "a": "$\\mathcal{L}\\{(f * g)(t)\\} = F(s)\\,G(s)$",
+    "shield": "Never confuse $\\mathcal{L}\\{f(t)g(t)\\}$ (NOT $F(s)G(s)$!) with convolution $\\int_0^t f(t-\\tau)g(\\tau)\\,d\\tau$. In Volterra equations, watch $(1 - G(s))X(s)$ signs!"
+  },
+  {
+    "id": "diffeq.laplace_form_dirac_zero",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}\\{\\delta(t)\\}$ (and its inverse $\\mathcal{L}^{-1}\\{1\\}$)?",
+    "a": "$\\mathcal{L}\\{\\delta(t)\\} = 1 \\quad\\iff\\quad \\mathcal{L}^{-1}\\{1\\} = \\delta(t)$",
+    "shield": "If $X(s)$ is an improper fraction ($\\deg \\text{num} \\ge \\deg \\text{den}$), polynomial long-divide first to isolate any constant $c \\to c\\,\\delta(t)$!"
+  },
+  {
+    "id": "diffeq.laplace_form_dirac_shift",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "For $a \\ge 0$, what is $\\mathcal{L}\\{\\delta(t - a)\\}$?",
+    "a": "$\\mathcal{L}\\{\\delta(t - a)\\} = e^{-as}$",
+    "shield": "No $\\frac{1}{s}$ in the denominator! ($\\delta(t-a)$ gives $e^{-as}$, while step $u(t-a)$ gives $\\frac{e^{-as}}{s}$.)"
+  },
+  {
+    "id": "diffeq.laplace_form_dirac_sifting",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is the Sifting Property of $\\int_\\alpha^\\beta f(t)\\delta(t - a)\\,dt$?",
+    "a": "$\\int_\\alpha^\\beta f(t)\\delta(t - a)\\,dt = \\begin{cases} f(a) & \\text{if } a \\in [\\alpha, \\beta] \\\\ 0 & \\text{if } a \\notin [\\alpha, \\beta] \\end{cases}$",
+    "shield": "Always check whether the spike $t = a$ actually lies inside the integration bounds $[\\alpha, \\beta]$ before evaluating $f(a)$!"
+  },
+  {
+    "id": "diffeq.laplace_form_heaviside",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "For $a \\ge 0$, what is $\\mathcal{L}\\{u(t - a)\\}$?",
+    "a": "$\\mathcal{L}\\{u(t - a)\\} = \\dfrac{e^{-as}}{s}$",
+    "shield": "Output uses $s$ in $e^{-as}$, NEVER $t$! And a window gate on $[a, b)$ is $u(t-a) - u(t-b)$."
+  },
+  {
+    "id": "diffeq.laplace_form_second_shift_fwd",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "State the Second Shift Theorem going forward ($t \\to s$): $\\mathcal{L}\\{u(t - a)f(t - a)\\}$.",
+    "a": "$\\mathcal{L}\\{u(t - a)f(t - a)\\} = e^{-as} F(s)$",
+    "shield": "If given $u(t-a)g(t)$ (unshifted $t$), substitute $w = t - a \\implies t = w + a$ to rewrite $g(w+a)$ before transforming!"
+  },
+  {
+    "id": "diffeq.laplace_form_second_shift_inv",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "State the Second Shift Theorem going backward ($s \\to t$): $\\mathcal{L}^{-1}\\{e^{-as} F(s)\\}$.",
+    "a": "$\\mathcal{L}^{-1}\\{e^{-as} F(s)\\} = u(t - a)\\,f(t - a)$, where $f(t) = \\mathcal{L}^{-1}\\{F(s)\\}$.",
+    "shield": "Invert $F(s) \\to f(t)$ first, then shift EVERY $t$ to $(t - a)$ AND attach $u(t - a)$!"
+  },
+  {
+    "id": "diffeq.laplace_form_integral",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "What is $\\mathcal{L}\\left\\{\\int_0^t f(\\tau)\\,d\\tau\\right\\}$ (and its inverse $\\mathcal{L}^{-1}\\left\\{\\dfrac{F(s)}{s}\\right\\}$)?",
+    "a": "$\\mathcal{L}\\left\\{\\int_0^t f(\\tau)\\,d\\tau\\right\\} = \\dfrac{F(s)}{s} \\quad\\iff\\quad \\mathcal{L}^{-1}\\left\\{\\dfrac{F(s)}{s}\\right\\} = \\int_0^t f(\\tau)\\,d\\tau$",
+    "shield": "Don't drop the lower limit $\\tau = 0$ when integrating (e.g., $\\int_0^t \\sin\\tau\\,d\\tau = -\\cos t - (-\\cos 0) = 1 - \\cos t$)!"
+  },
+  {
+    "id": "diffeq.laplace_form_transfer_func",
+    "course": "Diff EQ",
+    "mode": "Laplace Forms",
+    "due": "Final",
+    "q": "For $a x'' + b x' + c x = f(t)$ with ZERO initial conditions, what is the Transfer Function relation?",
+    "a": "$X(s) = H(s)\\,F(s)$, where $H(s) = \\dfrac{1}{as^2 + bs + c}$ (also $\\mathcal{L}\\{\\text{impulse response}\\}$).",
+    "shield": "Only valid when $x(0) = 0$ and $x'(0) = 0$! If ICs are nonzero, include the $(as + b)x(0) + a x'(0)$ numerator terms."
   }
 ]
