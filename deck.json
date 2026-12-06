@@ -1554,5 +1554,221 @@
     "q": "For $a x'' + b x' + c x = f(t)$ with ZERO initial conditions, what is the Transfer Function relation?",
     "a": "$X(s) = H(s)\\,F(s)$, where $H(s) = \\dfrac{1}{as^2 + bs + c}$ (also $\\mathcal{L}\\{\\text{impulse response}\\}$).",
     "shield": "Only valid when $x(0) = 0$ and $x'(0) = 0$! If ICs are nonzero, include the $(as + b)x(0) + a x'(0)$ numerator terms."
+  },
+  {
+    "id": "python.exc_unbound_local",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Scope",
+    "q": "Global <code>x = 10</code> exists. Inside <code>def f():</code>, you call <code>print(x)</code> on line 1 and assign <code>x = 20</code> (or <code>x += 1</code>) on line 2 without <code>global x</code>. What exact exception is raised?",
+    "a": "<strong><code>UnboundLocalError</code></strong><br>Because <code>x = ...</code> appears anywhere in <code>f</code>, Python treats <code>x</code> as local for the entire function, so reading <code>x</code> before assignment fails.",
+    "shield": "Never confuse with NameError: x IS bound as a local name, just not yet assigned."
+  },
+  {
+    "id": "python.exc_name_error",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Scope",
+    "q": "Inside a function, you misspell a variable name (e.g., <code>print(bi)</code> when only <code>b</code> exists, and <code>bi</code> is never assigned anywhere in L/E/G/B). What exact exception is raised?",
+    "a": "<strong><code>NameError</code></strong><br>Python searches Local $\\to$ Enclosing $\\to$ Global $\\to$ Built-in (LEGB) and finds no binding for <code>bi</code> anywhere.",
+    "shield": "NameError = name does not exist in any LEGB scope; UnboundLocalError = local assignment exists below the read."
+  },
+  {
+    "id": "python.exc_syntax_kw_pos",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Syntax",
+    "q": "You write <code>Point(x=1, y=2, 3)</code> (passing a positional argument after a keyword argument) or <code>if x = 5:</code>. What exact error occurs, and when?",
+    "a": "<strong><code>SyntaxError</code></strong> (at parse/compile time, <strong>before</strong> the module or function even runs).<br>A <code>try/except</code> inside the same file cannot catch a syntax error in that file.",
+    "shield": "Positional args must always precede keyword args; = is assignment, == is comparison."
+  },
+  {
+    "id": "python.exc_type_arg_count",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Calls",
+    "q": "<code>Point</code> is a 3-field <code>namedtuple('Point', ['x', 'y', 'z'])</code>, and you call <code>Point(5, 8)</code> (missing <code>z</code>) or <code>type(1, 2)</code> (2 args instead of 1 or 3). What exact exception is raised?",
+    "a": "<strong><code>TypeError</code></strong><br>Wrong number of arguments (missing required positional arg or too many positional args) raises <code>TypeError</code>, not <code>ValueError</code>.",
+    "shield": "Arity mismatches and duplicate keyword values (Point(1, x=2)) are always TypeError."
+  },
+  {
+    "id": "python.exc_type_operand_len",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Types",
+    "q": "You evaluate <code>len(42)</code>, <code>'5' + 1</code>, or <code>'hi' - 'h'</code>. What exact exception is raised?",
+    "a": "<strong><code>TypeError</code></strong><br>The operation or built-in function is unsupported for that object's type (<code>int</code> has no <code>len()</code>; cannot add <code>str</code> and <code>int</code>).",
+    "shield": "Wrong data type for the operator/function = TypeError; right type with bad content = ValueError."
+  },
+  {
+    "id": "python.exc_value_int_parse",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Types",
+    "q": "You call <code>int('boo')</code> or <code>float('abc')</code>. What exact exception is raised?",
+    "a": "<strong><code>ValueError</code></strong><br><code>int()</code> accepts a <code>str</code> (right type!), but <code>'boo'</code> is not a valid base-10 integer literal (bad value).",
+    "shield": "Contrast: int([1, 2]) passes an unsupported type -> TypeError; int('boo') -> ValueError."
+  },
+  {
+    "id": "python.exc_value_unpacking",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Tuples",
+    "q": "You run <code>x, y, z = (5, 6)</code> or <code>for i, name, score in enumerate(zip(names, scores)):</code> (missing parens around <code>(name, score)</code>). What exact exception is raised?",
+    "a": "<strong><code>ValueError</code></strong> (<code>not enough values to unpack (expected 3, got 2)</code>).<br><code>enumerate(zip(...))</code> yields 2-tuples <code>(i, (name, score))</code>, so you must write <code>for i, (name, score) in ...</code>.",
+    "shield": "Unpacking length mismatches always raise ValueError."
+  },
+  {
+    "id": "python.exc_value_remove_slice_step",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Lists",
+    "q": "You call <code>xs.remove(99)</code> when <code>99</code> is not in list <code>xs</code>, or you evaluate the slice <code>xs[2:6:0]</code> (zero step). What exact exception is raised in both cases?",
+    "a": "<strong><code>ValueError</code></strong><br><code>list.remove(x)</code> raises <code>ValueError: list.remove(x): x not in list</code>; a <code>0</code> slice step raises <code>ValueError: slice step cannot be zero</code>.",
+    "shield": "Contrast: xs[10:20] out-of-bounds slice returns [] (no error); set.remove(99) raises KeyError."
+  },
+  {
+    "id": "python.exc_zero_div_and_short_circuit",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Operators",
+    "q": "What exact exception does <code>5 // 0</code> or <code>5 % 0</code> raise — and what happens for <code>0 and 5 / 0</code>?",
+    "a": "<strong><code>ZeroDivisionError</code></strong> for <code>5 // 0</code> and <code>5 % 0</code>.<br>For <code>0 and 5 / 0</code>: <strong>NO exception</strong> — returns <code>0</code> via short-circuit evaluation.",
+    "shield": "Both / and // and % raise ZeroDivisionError on a 0 divisor; short-circuit and/or skips the right side."
+  },
+  {
+    "id": "python.exc_index_out_of_range",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Sequences",
+    "q": "You access <code>xs[10]</code> on a 3-element list, <code>range(3)[5]</code>, or call <code>[].pop()</code>. What exact exception is raised?",
+    "a": "<strong><code>IndexError</code></strong><br>Integer sequence index is out of range (or popping from an empty list).",
+    "shield": "Contrast: slicing out of range (xs[10:20]) NEVER raises IndexError — it safely returns []."
+  },
+  {
+    "id": "python.exc_key_dict_set",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Dicts & Sets",
+    "q": "You run <code>d['missing']</code>, <code>del d['missing']</code> on a <code>dict</code>, or <code>s.remove(99)</code> on a <code>set</code> when <code>99</code> is absent. What exact exception is raised?",
+    "a": "<strong><code>KeyError</code></strong><br>Missing dictionary key or missing set element in <code>set.remove()</code> raises <code>KeyError</code>.",
+    "shield": "Safe non-crashing alternatives: d.get('missing', default) and s.discard(99)."
+  },
+  {
+    "id": "python.exc_type_tuple_assign",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Tuples",
+    "q": "Given <code>t = (5, 6)</code>, you execute <code>t[1] = 3</code>. What exact exception is raised?",
+    "a": "<strong><code>TypeError</code></strong> (<code>'tuple' object does not support item assignment</code>).<br>Tuples are immutable sequences.",
+    "shield": "Gotcha: if t = ([5], 6), then t[0].append(9) succeeds because it mutates the inner list, not the tuple slot."
+  },
+  {
+    "id": "python.exc_type_set_index_hash",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Sets & Dicts",
+    "q": "You run <code>s = {1, 2}; s[0]</code> OR <code>s.add([3, 4])</code> (or use a <code>list</code>/<code>dict</code> as a <code>dict</code> key). What exact exception is raised?",
+    "a": "<strong><code>TypeError</code></strong><br><code>'set' object is not subscriptable</code> (no indexing) and <code>unhashable type: 'list'</code> (mutable containers cannot be hashed).",
+    "shield": "Sets are unordered (never index them) and keys/set elements must be immutable/hashable (e.g. tuples of immutables)."
+  },
+  {
+    "id": "python.exc_type_not_iterable",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Loops",
+    "q": "You run <code>for x in 42:</code> or call <code>list(42)</code> or <code>sum(42)</code>. What exact exception is raised?",
+    "a": "<strong><code>TypeError</code></strong> (<code>'int' object is not iterable</code>).<br>Occurs whenever an iterable is required (<code>for</code>, <code>list()</code>, unpacking, <code>sum()</code>) and a non-iterable is passed.",
+    "shield": "Common when a function accidentally returns an int or None instead of a list."
+  },
+  {
+    "id": "python.exc_attr_missing_or_immutable",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "OOP & Duck Typing",
+    "q": "You pass an object lacking <code>.area()</code> into a duck-typed function that calls <code>obj.area()</code>, OR assign <code>p.x = 9</code> on a <code>namedtuple</code>, OR call <code>Path('a.txt').close()</code>. What exact exception is raised?",
+    "a": "<strong><code>AttributeError</code></strong><br>Raised when accessing/calling a missing method or attribute, or setting an attribute on a <code>namedtuple</code>.",
+    "shield": "Duck typing fails at runtime with AttributeError when the object doesn't satisfy the method contract."
+  },
+  {
+    "id": "python.exc_attr_uninit_or_deleted",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Classes",
+    "q": "A class only sets <code>self._score</code> inside one helper method (not in <code>__init__</code>), and a caller reads <code>obj._score</code> before that helper runs (or after <code>del obj._score</code>). What exact exception is raised?",
+    "a": "<strong><code>AttributeError</code></strong> (<code>'...' object has no attribute '_score'</code>).<br>This is why Thornton requires initializing <strong>all</strong> attributes in <code>__init__</code>.",
+    "shield": "Always initialize every instance attribute in __init__ so all objects share a uniform state."
+  },
+  {
+    "id": "python.exc_file_not_found",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Files",
+    "q": "You call <code>open('missing.txt', 'r')</code> (or <code>Path('missing.txt').open('r')</code>) when <code>missing.txt</code> does not exist. What exact exception is raised — and what happens with <code>'w'</code> instead?",
+    "a": "<strong><code>FileNotFoundError</code></strong> when opening in <code>'r'</code> mode.<br>In <code>'w'</code> mode, no exception is raised — Python creates a new empty file (or truncates an existing one!).",
+    "shield": "Check p.exists() and p.is_file() before reading; beware 'w' overwriting existing files."
+  },
+  {
+    "id": "python.exc_is_a_directory",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Files",
+    "q": "While looping over <code>folder.iterdir()</code>, you forget <code>if p.is_file():</code> and call <code>p.open('r')</code> on a subdirectory. What exact exception is raised (on POSIX/standard OS)?",
+    "a": "<strong><code>IsADirectoryError</code></strong> (a subclass of <code>OSError</code>; on Windows may surface as <code>PermissionError</code>, also an <code>OSError</code>).<br>Always guard with <code>if p.is_file():</code> before opening.",
+    "shield": "iterdir() yields BOTH files and subdirectories — filter with p.is_file()."
+  },
+  {
+    "id": "python.exc_recursion_limit",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Recursion",
+    "q": "A recursive function misses its base case (or recurses > ~1,000 levels deep on a 5,000-element chain). What exact exception is raised?",
+    "a": "<strong><code>RecursionError</code></strong> (<code>maximum recursion depth exceeded</code>).<br>Python has no tail-call optimization and caps stack depth near 1,000 frames.",
+    "shield": "Prefer loops for flat repetition; reserve recursion for bounded trees (like directory hierarchies)."
+  },
+  {
+    "id": "python.exc_assertion",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Testing",
+    "q": "During automated testing, <code>assert result == 5, 'bad sum'</code> evaluates to <code>False</code>. What exact exception is raised?",
+    "a": "<strong><code>AssertionError</code></strong> (with message <code>'bad sum'</code>).<br>Use <code>assert</code> in tests/internal sanity checks — never to validate untrusted user or network input.",
+    "shield": "For untrusted input or protocol errors, raise ValueError or a custom exception explicitly."
+  },
+  {
+    "id": "python.exc_import_and_circular",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Modules",
+    "q": "What exact exception is raised by (a) <code>import non_existent_mod</code>, vs (b) a circular import where <code>a.py</code> runs <code>from b import helper</code> before <code>b.py</code> finishes defining <code>helper</code>?",
+    "a": "(a) <strong><code>ModuleNotFoundError</code></strong> (subclass of <code>ImportError</code>).<br>(b) <strong><code>ImportError</code></strong> (<code>cannot import name 'helper' from partially initialized module 'b'</code>).",
+    "shield": "Break circular imports by moving shared code to a third module or removing top-level cyclic dependencies."
+  },
+  {
+    "id": "python.exc_bytes_decode",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Sockets & HTTP",
+    "q": "You receive raw network bytes <code>b'\\xff\\xfe'</code> and call <code>raw.decode('utf-8')</code> (wrong encoding for those bytes). What exact exception is raised — vs trying <code>raw + 'hi'</code>?",
+    "a": "<strong><code>UnicodeDecodeError</code></strong> (subclass of <code>ValueError</code>) for invalid bytes in <code>.decode()</code>.<br>Mixing <code>bytes + str</code> without encoding/decoding raises <strong><code>TypeError</code></strong>.",
+    "shield": "Always decode HTTP/socket bytes using the encoding specified by the headers or protocol."
+  },
+  {
+    "id": "python.exc_json_decode",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Web APIs",
+    "q": "You call <code>json.loads(text)</code> on a Web API response that returned an HTML error page or malformed JSON string instead of valid JSON. What exact exception is raised?",
+    "a": "<strong><code>json.JSONDecodeError</code></strong> (a subclass of <code>ValueError</code>).<br>Contrast: accessing a missing key in the resulting parsed dict raises <strong><code>KeyError</code></strong>.",
+    "shield": "Check response status / validate JSON parsing; never assume an API response is valid JSON or contains every key."
+  },
+  {
+    "id": "python.exc_http_vs_url_error",
+    "course": "Python",
+    "mode": "Exception ID",
+    "due": "Web APIs",
+    "q": "In <code>urllib.request.urlopen(url)</code>, what exact exception is raised when (a) the server returns HTTP 404/500, vs (b) the domain doesn't exist or there is no internet connection — and which <code>except</code> clause must come first?",
+    "a": "(a) <strong><code>urllib.error.HTTPError</code></strong> (server replied with error status).<br>(b) <strong><code>urllib.error.URLError</code></strong> (connection/DNS failed).<br><strong>Order trap:</strong> <code>HTTPError</code> subclasses <code>URLError</code>, so <code>except urllib.error.HTTPError:</code> MUST come <strong>before</strong> <code>except urllib.error.URLError:</code>!",
+    "shield": "Putting except URLError first swallows HTTPError so the HTTPError handler never runs."
   }
 ]
