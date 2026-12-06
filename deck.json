@@ -1770,5 +1770,59 @@
     "q": "In <code>urllib.request.urlopen(url)</code>, what exact exception is raised when (a) the server returns HTTP 404/500, vs (b) the domain doesn't exist or there is no internet connection — and which <code>except</code> clause must come first?",
     "a": "(a) <strong><code>urllib.error.HTTPError</code></strong> (server replied with error status).<br>(b) <strong><code>urllib.error.URLError</code></strong> (connection/DNS failed).<br><strong>Order trap:</strong> <code>HTTPError</code> subclasses <code>URLError</code>, so <code>except urllib.error.HTTPError:</code> MUST come <strong>before</strong> <code>except urllib.error.URLError:</code>!",
     "shield": "Putting except URLError first swallows HTTPError so the HTTPError handler never runs."
+  },
+  {
+    "id": "python.unittest_01",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "unittest Syntax",
+    "q": "In Python's <code>unittest</code> module, what must every test class inherit from, and what naming rules must test files and test methods follow?",
+    "a": "1. Class inherits from <strong><code>unittest.TestCase</code></strong>: <code>class MyTest(unittest.TestCase):</code><br>2. File starts with <code>test_*.py</code>; test methods must start with <strong><code>test_</code></strong> (e.g. <code>def test_empty(self):</code>).",
+    "shield": "Methods not starting with test_ are silently skipped by unittest.main()."
+  },
+  {
+    "id": "python.unittest_02",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "unittest Syntax",
+    "q": "How must the per-test setup hook inside a <code>unittest.TestCase</code> class be spelled, when does it run, and what happens if you spell it <code>setup(self)</code>?",
+    "a": "Must be exact camelCase: <strong><code>def setUp(self):</code></strong>.<br>It runs fresh <strong>before every <code>test_*</code> method</strong> to isolate test state. Spelling it lowercase <code>setup(self)</code> causes <code>unittest</code> to silently ignore it without error.",
+    "shield": "CamelCase U in setUp (and tearDown) — lowercase setup never runs!"
+  },
+  {
+    "id": "python.unittest_03",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "unittest Syntax",
+    "q": "Inside a <code>unittest.TestCase</code> method, what is the exact syntax to assert (a) two values are equal, and (b) a boolean expression is True or False?",
+    "a": "(a) <code>self.assertEqual(observed, expected)</code><br>(b) <code>self.assertTrue(cond)</code> / <code>self.assertFalse(cond)</code>",
+    "shield": "All assertion methods on TestCase start with self.assert..."
+  },
+  {
+    "id": "python.unittest_04",
+    "course": "Python",
+    "mode": "L3 Trap",
+    "due": "unittest Syntax",
+    "q": "Inside a <code>unittest.TestCase</code> method, what is the exact syntax to verify that calling <code>p.parse('x')</code> raises <code>ValueError</code>?",
+    "a": "<pre>with self.assertRaises(ValueError):\n    p.parse('x')</pre>The test passes <strong>only if</strong> <code>ValueError</code> is raised inside the <code>with</code> block.",
+    "shield": "Must be inside a with self.assertRaises(ExcType): block — do not invent raiseError()."
+  },
+  {
+    "id": "python.unittest_05",
+    "course": "Python",
+    "mode": "L1 Recall",
+    "due": "unittest Syntax",
+    "q": "How do you make a <code>test_*.py</code> file runnable directly from the command line without triggering tests when imported?",
+    "a": "<pre>if __name__ == '__main__':\n    unittest.main()</pre>",
+    "shield": "Forget the () on unittest.main() and no tests will execute."
+  },
+  {
+    "id": "python.unittest_06",
+    "course": "Python",
+    "mode": "L2 Why",
+    "due": "unittest Syntax",
+    "q": "In <code>unittest</code>, how do you unit-test a method with side effects (like <code>collection.add(song)</code>) or code that normally uses <code>print()</code>/files?",
+    "a": "1. <strong>State-after-effect:</strong> Call <code>add()</code> then assert via follow-up queries (<code>size()</code>, <code>contains()</code>).<br>2. <strong>Isolate side effects:</strong> Separate pure calculation functions from thin I/O/UI functions so pure logic is tested directly.",
+    "shield": "Keep pure logic free of print()/input()/file I/O."
   }
 ]
