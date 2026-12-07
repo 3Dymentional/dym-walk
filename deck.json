@@ -1824,5 +1824,185 @@
     "q": "In <code>unittest</code>, how do you unit-test a method with side effects (like <code>collection.add(song)</code>) or code that normally uses <code>print()</code>/files?",
     "a": "1. <strong>State-after-effect:</strong> Call <code>add()</code> then assert via follow-up queries (<code>size()</code>, <code>contains()</code>).<br>2. <strong>Isolate side effects:</strong> Separate pure calculation functions from thin I/O/UI functions so pure logic is tested directly.",
     "shield": "Keep pure logic free of print()/input()/file I/O."
+  },
+  {
+    "id": "diffeq.final_walk_sys_col_order",
+    "course": "Diff EQ",
+    "mode": "Bug Shield",
+    "due": "Final Walk",
+    "q": "When converting $y''' + a_2(t)y'' + a_1(t)y' + a_0(t)y = g(t)$ into $\\mathbf{x}' = A(t)\\mathbf{x} + \\mathbf{g}(t)$ with $x_1=y,\\,x_2=y',\\,x_3=y''$, in what order must Row 3 of $A(t)$ be written?",
+    "a": "Write $x_3'$ in ascending index order $(x_1, x_2, x_3)$ first: $[-a_0(t),\\; -a_1(t),\\; -a_2(t)]$.",
+    "shield": "Never copy descending $(y'', y', y)$ coefficients left-to-right! Multiply Row 3 by $\\mathbf{x}$ to verify, and use [...] brackets."
+  },
+  {
+    "id": "diffeq.final_walk_var_params",
+    "course": "Diff EQ",
+    "mode": "L1 Recall",
+    "due": "Final Walk",
+    "q": "Given fundamental solutions $\\{y_1, y_2\\}$ to normalized $y'' + p(x)y' + q(x)y = g(x)$, what is the Variation of Parameters formula for $u_1'$ and $u_2'$?",
+    "a": "$u_1' = -\\dfrac{y_2\\,g(x)}{W}, \\quad u_2' = \\dfrac{y_1\\,g(x)}{W}$, where $W = y_1 y_2' - y_2 y_1'$ and $y_p = u_1 y_1 + u_2 y_2$.",
+    "shield": "Normalize the leading coefficient of $y''$ to $1$ BEFORE reading $g(x)$, and keep the minus sign on $u_1'$!"
+  },
+  {
+    "id": "diffeq.final_walk_laplace_deriv_why",
+    "course": "Diff EQ",
+    "mode": "L2 Intuition",
+    "due": "Final Walk",
+    "q": "Why do $x(0)$ and $x'(0)$ enter $\\mathcal{L}\\{x''\\} = s^2 X(s) - s\\,x(0) - x'(0)$ with <strong>minus</strong> signs on the LHS?",
+    "a": "Integration by parts evaluates $\\bigl[e^{-st}x(t)\\bigr]_0^\\infty = -x(0)$. Moving subtracted ICs to the RHS makes positive $x'(0)$ kick the system forward just like $+\\delta(t)$.",
+    "shield": "10-sec Lie Detector: plug $t=0$ into your final $x(t)$ and $x'(0^+)$—if $x(0)$ fails, you flipped the IC signs!"
+  },
+  {
+    "id": "diffeq.final_walk_laplace_num_split",
+    "course": "Diff EQ",
+    "mode": "Bug Shield",
+    "due": "Final Walk",
+    "q": "How do you split $\\dfrac{s + b}{(s + a)^2 + \\omega^2}$ to invert it via the First Shift Theorem?",
+    "a": "$\\dfrac{s + a}{(s + a)^2 + \\omega^2} + \\dfrac{b - a}{\\omega}\\cdot\\dfrac{\\omega}{(s + a)^2 + \\omega^2} \\implies e^{-at}\\cos(\\omega t) + \\dfrac{b - a}{\\omega}e^{-at}\\sin(\\omega t)$.",
+    "shield": "bug.final_inversion: Never flip $\\frac{c}{\\omega}$ into $\\frac{\\omega}{c}$ (e.g., $\\frac{-2}{(s+2)^2+3^2}$ gives $-\\frac{2}{3}\\sin(3t)$, not $-\\frac{3}{2}$!). Check $x'(0^+)$."
+  },
+  {
+    "id": "diffeq.final_walk_impulse_jump",
+    "course": "Diff EQ",
+    "mode": "L3 Boundary",
+    "due": "Final Walk",
+    "q": "For $m x'' + c x' + k x = J\\,\\delta(t)$ with $x(0)=0$ and $x'(0^-)=v_0$, what is the instantaneous velocity $x'(0^+)$ right after $t=0$?",
+    "a": "$x'(0^+) = v_0 + \\dfrac{J}{m}$ (the impulse adds $\\dfrac{J}{m}$ instantaneously to velocity).",
+    "shield": "Use $x'(0^+)$ as a 5-second checksum on your $t>0$ solution (for $x''+7x'+10x=\\delta(t)$ with $x'(0^-)=2$, you MUST get $x'(0^+)=3$!)."
+  },
+  {
+    "id": "diffeq.final_walk_volterra_factor",
+    "course": "Diff EQ",
+    "mode": "Bug Shield",
+    "due": "Final Walk",
+    "q": "After transforming a Volterra integral equation to $\\bigl(1 - K(s)\\bigr)X(s) = F(s)$, how should you handle the denominator before partial fractions?",
+    "a": "Combine $1 - K(s)$ into one fraction and <strong>keep all linear factors factored</strong> (e.g., $(s+1)(1 - \\frac{1}{s-3}) = \\frac{(s+1)(s-4)}{s-3}$).",
+    "shield": "Never multiply factored denominators out only to re-factor them—that is where sign slips happen."
+  },
+  {
+    "id": "diffeq.final_walk_pfd_templates",
+    "course": "Diff EQ",
+    "mode": "L1 Recall",
+    "due": "Final Walk",
+    "q": "What is the partial fraction decomposition template for $\\dfrac{N(s)}{(s - r)^2 (s^2 + bs + c)}$ when $s^2 + bs + c$ is irreducible?",
+    "a": "$\\dfrac{A}{s - r} + \\dfrac{B}{(s - r)^2} + \\dfrac{Cs + D}{s^2 + bs + c}$.",
+    "shield": "Repeated linear factors need one term per power up to multiplicity; irreducible quadratics require linear $Cs + D$ numerators."
+  },
+  {
+    "id": "diffeq.final_walk_complex_eigen",
+    "course": "Diff EQ",
+    "mode": "L1 Recall",
+    "due": "Final Walk",
+    "q": "Given one complex eigenpair $\\lambda = \\alpha + \\beta i$, $\\vec{v} = \\vec{a} + i\\vec{b}$ for $\\mathbf{x}' = A\\mathbf{x}$, what are the two real basis solutions?",
+    "a": "Take $\\text{Re}$ and $\\text{Im}$ of $e^{(\\alpha + i\\beta)t}(\\vec{a} + i\\vec{b})$ and <strong>strip $i$</strong>:<br>$\\mathbf{x}_1 = e^{\\alpha t}(\\vec{a}\\cos\\beta t - \\vec{b}\\sin\\beta t)$, $\\;\\mathbf{x}_2 = e^{\\alpha t}(\\vec{a}\\sin\\beta t + \\vec{b}\\cos\\beta t)$.",
+    "shield": "Use ONE $(\\lambda, \\vec{v})$ pair only ($\\beta > 0$), and track $i^2 = -1$ inside the $\\text{Re}$ expansion!"
+  },
+  {
+    "id": "diffeq.final_walk_defect_zero",
+    "course": "Diff EQ",
+    "mode": "L3 Boundary",
+    "due": "Final Walk",
+    "q": "When an eigenvalue $\\lambda$ has algebraic multiplicity $2$, when do you <strong>NOT</strong> insert a $t$ factor into the solution?",
+    "a": "When $\\text{defect} = \\text{alg} - \\text{geom} = 0$ (i.e., $(A - \\lambda I)\\vec{v} = \\vec{0}$ gives $2$ linearly independent eigenvectors).",
+    "shield": "Only all-zero columns after RREF are free variables; verify $\\sum \\lambda_i = \\text{tr}(A)$ before solving eigenvectors!"
+  },
+  {
+    "id": "diffeq.final_walk_gen_chain_rule",
+    "course": "Diff EQ",
+    "mode": "Bug Shield",
+    "due": "Final Walk",
+    "q": "For defect $1$ with $(A-\\lambda I)\\vec{v}_1 = \\vec{0}$ and $(A-\\lambda I)\\vec{v}_2 = \\vec{v}_1$, what is $\\mathbf{x}_2(t)$—and what row-op trap breaks $\\vec{v}_2$?",
+    "a": "$\\mathbf{x}_2(t) = (\\vec{v}_2 + t\\,\\vec{v}_1)e^{\\lambda t}$ (newest vector $\\vec{v}_2$ sits on $t^0$, $\\vec{v}_1$ rides $t$).<br><strong>Trap:</strong> Never reuse a rescaled $(A-\\lambda I)$ row from $\\vec{v}_1$ without scaling the RHS $\\vec{v}_1$ identically!",
+    "shield": "Always multiply $(A-\\lambda I)\\vec{v}_2$ back out to verify it equals $\\vec{v}_1$ before solving for $c_1, c_2, c_3$."
+  },
+  {
+    "id": "diffeq.final_walk_nonhomog_sys",
+    "course": "Diff EQ",
+    "mode": "L1 Recall",
+    "due": "Final Walk",
+    "q": "What is the Matrix Integrating Factor formula for $\\mathbf{x}' = A\\mathbf{x} + \\mathbf{f}(t)$ with $\\mathbf{x}(0) = \\mathbf{x}_0$?",
+    "a": "$\\mathbf{x}(t) = e^{At}\\mathbf{x}_0 + e^{At}\\int_0^t e^{-As}\\mathbf{f}(s)\\,ds$ (using $(e^{At})^{-1} = e^{-At}$).",
+    "shield": "At the lower limit $s=0$, $e^0 = 1$ does NOT vanish! Collapse $(n\\times n)(n\\times 1)$ into one column vector."
+  },
+  {
+    "id": "diffeq.final_walk_matrix_exp_check",
+    "course": "Diff EQ",
+    "mode": "Bug Shield",
+    "due": "Final Walk",
+    "q": "After computing $e^{At} = P e^{Dt} P^{-1}$, what two 5-second checksums verify you didn't drop $\\frac{1}{\\det P}$ or misalign columns?",
+    "a": "1. $e^{At}\\big|_{t=0} = I$ (catches dropped $\\frac{1}{\\det P}$ scalar factors).<br>2. $\\frac{d}{dt}(e^{At})\\big|_{t=0} = A$ (catches swapped columns between $P$ and $D$).",
+    "shield": "For IVPs, also verify $\\mathbf{x}(0) = \\mathbf{x}_0$ directly from your boxed answer!"
+  },
+  {
+    "id": "diffeq.final_walk_series_conv_radius",
+    "course": "Diff EQ",
+    "mode": "L1 Recall",
+    "due": "Final Walk",
+    "q": "Using the Ratio Test on $\\sum c_k (x - x_0)^{mk}$, if $\\lim_{k\\to\\infty}\\left|\\frac{c_{k+1}}{c_k}\\right| = A$, what is the radius of convergence $R$?",
+    "a": "Set $A|x - x_0|^m < 1 \\implies R = A^{-1/m}$ (for standard $(x-x_0)^k$, $R = \\frac{1}{A}$).",
+    "shield": "Always invert $A$ ($1/A$, never $A$!), extract the $m$-th root if powers jump by $m$, and test both endpoints $x_0 \\pm R$."
+  },
+  {
+    "id": "diffeq.final_walk_endpoint_order",
+    "course": "Diff EQ",
+    "mode": "L3 Boundary",
+    "due": "Final Walk",
+    "q": "When testing an endpoint of a power series (e.g., $\\sum \\frac{(-1)^k}{k^2}$), why must you test <strong>absolute</strong> convergence before the Alternating Series Test?",
+    "a": "If $\\sum |a_k|$ converges (e.g., $p = 2 > 1$), the endpoint is <strong>Absolutely Convergent</strong>; calling it conditional because of $(-1)^k$ is wrong.",
+    "shield": "Plug $x_0 - R$ carefully (keep the negative sign inside $(x - x_0)^k$) before classifying!"
+  },
+  {
+    "id": "diffeq.final_walk_analytic_trap",
+    "course": "Diff EQ",
+    "mode": "L3 Boundary",
+    "due": "Final Walk",
+    "q": "Why is $f(x) = e^{-1/x^2}$ ($x\\ne 0$), $f(0)=0$ smooth ($C^\\infty$) at $0$ yet <strong>not analytic</strong> at $x_0=0$?",
+    "a": "Every derivative at $0$ vanishes ($f^{(k)}(0)=0$), so its Taylor series is identically $0 \\ne f(x)$ for $x \\ne 0$.",
+    "shield": "For rational geometric expansions $\\frac{P(x)}{Q(x)}$ with $\\deg P \\ge \\deg Q$, do polynomial long division FIRST!"
+  },
+  {
+    "id": "diffeq.final_walk_series_ordinary_check",
+    "course": "Diff EQ",
+    "mode": "Bug Shield",
+    "due": "Final Walk",
+    "q": "When solving an ODE at an ordinary point $x_0=0$, what two 5-second checks verify your recurrence $a_{k+2} = f(k)a_k$?",
+    "a": "1. Verify $a_k$ subscripts never changed during differentiation ($y', y''$).<br>2. Plug $k=0, 1$ into your final recurrence and verify it matches your peeled $k=0, 1$ equations!",
+    "shield": "Watch $-(k-1)k = -k^2 + k$ and flip signs when moving $+(\\dots)a_k$ across $=$!"
+  },
+  {
+    "id": "diffeq.final_walk_reg_sing_why",
+    "course": "Diff EQ",
+    "mode": "L2 Intuition",
+    "due": "Final Walk",
+    "q": "For $p(x)y'' + q(x)y' + r(x)y = 0$ with $p(x_0)=0$, why must $(x-x_0)\\frac{q(x)}{p(x)}$ and $(x-x_0)^2\\frac{r(x)}{p(x)}$ have finite limits for $x_0$ to be <strong>regular singular</strong>?",
+    "a": "In monic form $y'' + \\frac{q}{p}y' + \\frac{r}{p}y = 0$, Frobenius works iff $\\frac{q}{p}$ has at most a 1st-order pole $\\frac{1}{x-x_0}$ and $\\frac{r}{p}$ has at most a 2nd-order pole $\\frac{1}{(x-x_0)^2}$.",
+    "shield": "Write $p(x_0)=0$ explicitly first, never drop $(x-x_0)$ on $q/p$, and conclude 'regular singular point'!"
+  },
+  {
+    "id": "diffeq.final_walk_indicial_eq",
+    "course": "Diff EQ",
+    "mode": "L1 Recall",
+    "due": "Final Walk",
+    "q": "At regular singular point $x_0=0$ with $p_0 = \\lim_{x\\to 0} x\\frac{q}{p}$ and $q_0 = \\lim_{x\\to 0} x^2\\frac{r}{p}$, what is the Frobenius indicial equation?",
+    "a": "$r(r - 1) + p_0 r + q_0 = 0$, found directly by setting the coefficient of the lowest power $x^r$ ($k=0$ peel) to zero.",
+    "shield": "Keep signs inside $q_0$ (e.g., $-3 \\implies q_0 = -3$), and never include $x^{k+r+1}$ terms in the $x^r$ equation!"
+  },
+  {
+    "id": "diffeq.final_walk_frobenius_case1",
+    "course": "Diff EQ",
+    "mode": "L1 Recall",
+    "due": "Final Walk",
+    "q": "In Frobenius Case 1 ($r_1, r_2 \\in \\mathbb{R}$ with $r_1 - r_2 \\notin \\mathbb{Z}$), what is the form of the two independent solutions $y_1, y_2$?",
+    "a": "$y_1(x) = x^{r_1}\\sum_{k=0}^\\infty a_k x^k$ ($a_0=1$) and $y_2(x) = x^{r_2}\\sum_{k=0}^\\infty b_k x^k$ ($b_0=1$), using the recurrence separately at $r=r_1$ and $r=r_2$.",
+    "shield": "Keep separate letters ($a_k$ vs $b_k$) and compute $y_1, y_2$ independently—never reuse $a_k$ for $r_2$!"
+  },
+  {
+    "id": "diffeq.final_walk_damping_vocab",
+    "course": "Diff EQ",
+    "mode": "Bug Shield",
+    "due": "Final Walk",
+    "q": "For $mx'' + cx' + kx = 0$ ($\\Delta = c^2 - 4mk$), how do you match $\\Delta$ to damping regime without mixing up Critically Damped vs. Underdamped?",
+    "a": "$\\Delta < 0 \\implies \\cos/\\sin$ oscillation $\\implies$ <strong>Underdamped</strong>.<br>$\\Delta = 0 \\implies (c_1+c_2 t)e^{-rt}$ $\\implies$ <strong>Critically Damped</strong>.<br>$\\Delta > 0 \\implies c_1 e^{r_1 t}+c_2 e^{r_2 t}$ $\\implies$ <strong>Overdamped</strong>.",
+    "shield": "bug.damping_vocab (Physical Ringing Test): If your solution has $\\cos$ and $\\sin$, it is ringing $\\implies$ Underdamped!"
   }
 ]
