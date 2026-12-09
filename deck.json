@@ -2004,5 +2004,167 @@
     "q": "For $mx'' + cx' + kx = 0$ ($\\Delta = c^2 - 4mk$), how do you match $\\Delta$ to damping regime without mixing up Critically Damped vs. Underdamped?",
     "a": "$\\Delta < 0 \\implies \\cos/\\sin$ oscillation $\\implies$ <strong>Underdamped</strong>.<br>$\\Delta = 0 \\implies (c_1+c_2 t)e^{-rt}$ $\\implies$ <strong>Critically Damped</strong>.<br>$\\Delta > 0 \\implies c_1 e^{r_1 t}+c_2 e^{r_2 t}$ $\\implies$ <strong>Overdamped</strong>.",
     "shield": "bug.damping_vocab (Physical Ringing Test): If your solution has $\\cos$ and $\\sin$, it is ringing $\\implies$ Underdamped!"
+  },
+  {
+    "id": "thermo.walk_sf_decimal_sanity",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q4 Leak",
+    "q": "In Moran Table A-3 (saturated water), what is the 1-second sanity check that catches misreading $s_f = 0.8320$ as $8.320$?",
+    "a": "<strong>Always $s_f < s_g$</strong>, and for water $s_f$ is always between $0$ and $4.4\\,\\text{kJ/(kg}\\cdot\\text{K)}$.<br>Reading $8.320 > s_g$ immediately proves a decimal slip.",
+    "shield": "bug.row_ic_transcription: Point directly at the decimal place on $s_f$ and verify $s_f < s_{\\text{crit}} \\approx 4.41 < s_g$."
+  },
+  {
+    "id": "thermo.walk_dome_gate_2s",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q4 Leak",
+    "q": "Expanding steam isentropically to $P_4$: you can't find $s_{4s} = s_3$ in superheated Table A-4. What is the immediate next step?",
+    "a": "Check Table A-3 at $P_4$: if $s_f \\le s_3 \\le s_g$, State $4s$ is <strong>inside the dome</strong>.<br>Compute $x_{4s} = \\frac{s_3 - s_f}{s_g - s_f}$, then $h_{4s} = h_f + x_{4s}(h_g - h_f)$.",
+    "shield": "bug.quality_boundary: Never hunt Table A-4 before checking $s_3$ against $s_g(P_4)$."
+  },
+  {
+    "id": "thermo.walk_state_indexing",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q4 Leak",
+    "q": "In a 4-device Rankine power cycle, which state number is the pump inlet vs. the turbine inlet?",
+    "a": "<strong>State 1:</strong> Pump inlet (condenser exit, sat. liquid at $P_{\\text{low}}$).<br><strong>State 3:</strong> Turbine inlet (boiler exit, max $T$ at $P_{\\text{high}}$).",
+    "shield": "bug.row_ic_transcription: Never copy $h_3, s_3$ into $h_1, s_1$."
+  },
+  {
+    "id": "thermo.walk_pump_shortcut",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q4 Leak",
+    "q": "How do you find actual pump exit enthalpy $h_2$ with efficiency $\\eta_P$ without compressed-liquid tables?",
+    "a": "$w_{p,s} = h_{2s} - h_1 \\approx v_f(P_1)(P_2 - P_1)$ ($P$ in $\\text{kPa}$), then $h_2 = h_1 + \\frac{w_{p,s}}{\\eta_P}$.",
+    "shield": "Label pump work $w_p$ (never $q_s$), and remember $h_2 > h_{2s}$."
+  },
+  {
+    "id": "thermo.walk_sgen_min_cycle",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q4b",
+    "q": "How do you compute minimum specific entropy generation $s_{\\text{gen,min}}$ for a power cycle operating between $T_1$ (condenser) and $T_3$ (turbine inlet)?",
+    "a": "$s_{\\text{gen,min}} = \\frac{q_{\\text{out}}}{T_1} - \\frac{q_{\\text{in}}}{T_3}$ with $T_1, T_3$ in <strong>Kelvin</strong>.<br>(Uses $T_{H,\\min} = T_3$ and $T_{C,\\max} = T_1$.)",
+    "shield": "Heat rejected to cold sink is $+q_{\\text{out}}/T_1$; heat absorbed from hot source is $-q_{\\text{in}}/T_3$."
+  },
+  {
+    "id": "thermo.walk_open_polytropic_w",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q2 Leak",
+    "q": "What is the steady-state reversible open-system power $\\dot{W}$ for an ideal gas following $Pv^n = C$ ($n \\neq 1$)?",
+    "a": "$\\dot{W}_{cv} = \\dot{m}\\frac{n R (T_2 - T_1)}{1 - n}$ (note both $\\dot{m}$ and the extra $n$ factor vs. closed boundary work!).",
+    "shield": "bug.units_scaling: Never drop $\\dot{m}$ when adding $\\dot{W}$ to $\\dot{m}c_p(T_2 - T_1)$ for $\\dot{Q}$."
+  },
+  {
+    "id": "thermo.walk_pressure_ratio_dir",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q2 Leak",
+    "q": "Ideal gas expands from $8\\text{ bar}$ to $2\\text{ bar}$ in $T_2 = T_1(P_2/P_1)^{(n-1)/n}$. What 3-second sanity check catches flipping $P_2/P_1$?",
+    "a": "Expansion ($P_2 < P_1$) must give <strong>$T_2 < T_1$</strong> and <strong>$\\dot{W} > 0$</strong>.<br>If $T_2 > T_1$ or $\\dot{W} < 0$ on a work-producing turbine, $P_2/P_1$ was inverted!",
+    "shield": "bug.final_inversion: Always check $P_2/P_1 < 1$ for expansion and $> 1$ for compression."
+  },
+  {
+    "id": "thermo.walk_open_isothermal_w",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "HW Prob 7",
+    "q": "For a steady-state, reversible, isothermal ideal-gas turbine ($\\Delta ke = \\Delta pe = 0$), what are $w_{\\text{rev}}$ and $q$?",
+    "a": "$w_{\\text{rev}} = -\\int v\\,dP = R T \\ln\\!\\left(\\frac{P_1}{P_2}\\right)$, and since $\\Delta h = 0$, 1st Law gives <strong>$q = w$</strong>.",
+    "shield": "For non-air gases (e.g., $\\text{CO}_2$), compute $R = \\bar{R}/M$ — never default to $0.287$."
+  },
+  {
+    "id": "thermo.walk_closed_cv_vs_open_cp",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q3 Leak",
+    "q": "Adiabatic ideal-gas compression: when do you use $c_v$ vs. $c_p$ in the work equation?",
+    "a": "<strong>Closed piston-cylinder:</strong> $\\Delta U = -W \\implies W = m\\,c_v(T_1 - T_2)$ (uses <strong>$c_v$</strong>).<br><strong>Steady open compressor:</strong> $\\dot{W} = \\dot{m}\\,c_p(T_1 - T_2)$ (uses <strong>$c_p$</strong>).",
+    "shield": "Remember $c_v = c_p - R$ ($1.005 - 0.287 = 0.718$ for air)."
+  },
+  {
+    "id": "thermo.walk_closed_compression_sign",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "HW Prob 2",
+    "q": "Closed adiabatic piston-cylinder compression ($Q = 0$): under standard sign convention ($W > 0$ by system), is $w = u_1 - u_2$ or $u_2 - u_1$?",
+    "a": "<strong>$w = u_1 - u_2 < 0$</strong> (negative, because $\\Delta u = q - w = -w$ and work is done <em>on</em> the gas).",
+    "shield": "bug.sign_isolation: Compression increases $u$ ($u_2 > u_1$), so $u_1 - u_2$ must be negative."
+  },
+  {
+    "id": "thermo.walk_composite_p2",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q5b Leak",
+    "q": "Two chambers $A$ and $B$ inside a rigid box are separated by a <strong>movable</strong> partition. Why can't you find $P_2$ using $P_2 = P_{1A}(T_2/T_{1A})$?",
+    "a": "Because the partition moves, <strong>$V_A$ is NOT constant</strong>!<br>Use conserved total volume: $V_{\\text{tot}} = V_{1A} + V_{1B} \\implies P_2 = \\frac{(m_A + m_B) R T_2}{V_{\\text{tot}}}$.",
+    "shield": "Compute $V_{1A}$ and $V_{1B}$ separately with their own $(m_i, T_{1i}, P_{1i})$."
+  },
+  {
+    "id": "thermo.walk_composite_sgen_why",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "Q5c Leak",
+    "q": "Two chambers $A, B$ equilibrate across a conducting wall inside an insulated box. Why doesn't $\\Delta S_A > 0$ alone prove irreversibility?",
+    "a": "<strong>Chamber $A$ is NOT adiabatic</strong> ($Q_A > 0$ enters from $B$), so $\\Delta S_A > 0$ even in a reversible process.<br>You can only set $S_{\\text{gen}} = \\Delta S$ on the total adiabatic box: <strong>$S_{\\text{gen}} = \\Delta S_A + \\Delta S_B$</strong>.",
+    "shield": "If you checked cold Chamber $B$ alone, $\\Delta S_B < 0$ would falsely look impossible!"
+  },
+  {
+    "id": "thermo.walk_track_a_vs_b",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "HW Prob 4",
+    "q": "How do you immediately tell whether an ideal-gas problem uses Track A (Table A-22) vs. Track B (constant $c_v, c_p, k$)?",
+    "a": "<strong>Track B:</strong> Prompt gives $k, c_p,$ or $c_v$, or says <em>constant specific heats</em>.<br><strong>Track A:</strong> Prompt says <em>use Table A-22</em> or gives air with no $k/c_p/c_v$.",
+    "shield": "Never mix Track B $c_p$ in Part (a) with Track A $s^\\circ(T)$ in Part (b)!"
+  },
+  {
+    "id": "thermo.walk_ke_pe_2000",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "HW Prob 5/8",
+    "q": "What are the exact denominators to convert specific kinetic energy ($\\frac{1}{2}V^2$) and potential energy ($gz$) into $\\text{kJ/kg}$?",
+    "a": "$ke = \\mathbf{\\frac{V^2}{2000}}\\;[\\text{kJ/kg}]$, $\\qquad pe = \\mathbf{\\frac{gz}{1000}}\\;[\\text{kJ/kg}]$.",
+    "shield": "bug.units_scaling: Dividing by $2$ instead of $2000$ inflates $\\Delta T$ by $1000\\times$."
+  },
+  {
+    "id": "thermo.walk_incomp_turbine_work",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "HW Prob 8",
+    "q": "What is the maximum reversible steady shaft work $w_{\\max}$ (<code>kJ/kg</code>) for an incompressible liquid when temperature $T_1$ is NOT given?",
+    "a": "$w_{\\max} = v(P_1 - P_2) + \\frac{g(z_1 - z_2)}{1000} + \\frac{V_1^2 - V_2^2}{2000}$ ($P$ in $\\text{kPa}$; no steam tables needed!).",
+    "shield": "bug.units_scaling: Convert $\\text{bar} \\to \\text{kPa}$ and watch $\\text{kW} \\to \\text{MW}$ ($\\div 1000$)."
+  },
+  {
+    "id": "thermo.walk_sgen_mdot",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "HW Prob 3b",
+    "q": "An adiabatic steady-flow turbine asks for <strong>rate of entropy production</strong> in $\\text{kW/K}$. What is the formula?",
+    "a": "$\\dot{S}_{\\text{gen}} = \\mathbf{\\dot{m}}(s_2 - s_1)\\;[\\text{kW/K}]$ (where $\\dot{m} = \\dot{V}_1 / v_1$).",
+    "shield": "bug.units_scaling: Leaving off $\\dot{m}$ gives $\\text{kJ/(kg}\\cdot\\text{K)}$ instead of $\\text{kW/K}$."
+  },
+  {
+    "id": "thermo.walk_nonempty_charging",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "p6 R=5%",
+    "q": "What is the exact 1st-Law equation for adiabatic charging of a <strong>non-empty</strong> rigid tank ($m_1 > 0$) with an ideal gas?",
+    "a": "$m_2 u_2 - m_1 u_1 = m_{\\text{in}} h_{\\text{in}} \\implies \\mathbf{m_2 c_v T_2 - m_1 c_v T_1} = (m_2 - m_1) c_p T_{\\text{in}}$.",
+    "shield": "Never factor LHS into $m_2 c_v(T_2 - T_1)$ — masses $m_2$ and $m_1$ are different!"
+  },
+  {
+    "id": "thermo.walk_rigid_tank_vc",
+    "course": "Thermo",
+    "mode": "Thermo Final Walk",
+    "due": "p2 Leak",
+    "q": "Heating a saturated mixture in a rigid tank ($v = v_1 = \\text{const}$): how do you tell whether the liquid boils off or the vapor condenses?",
+    "a": "Compare $v_1$ to critical $v_c$:<br>• $v_1 > v_c \\implies$ strikes $v_g(P_2) = v_1$ (liquid boils off, $x_2=1$).<br>• $v_1 < v_c \\implies$ strikes $v_f(P_2) = v_1$ (vapor condenses, $x_2=0$).",
+    "shield": "bug.quality_boundary: Always check $v_1$ vs $v_c$ before looking up $u_2$ at the new $P_2$."
   }
 ]
