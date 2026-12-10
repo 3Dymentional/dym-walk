@@ -9,15 +9,6 @@
     "shield": "bug.sudden_compression: If compressed by sudden constant external pressure, substitute $P_{\\text{ext}} = P_2$ directly into First Law before solving for $T_2$."
   },
   {
-    "id": "statics.system_reductions",
-    "course": "Statics",
-    "mode": "Stale 4/5",
-    "due": "R 2% (Due)",
-    "q": "Reducing a 2D force-couple system at $A$ to an equivalent single force $\\vec{R}$ at $B$ (or finding its line-of-action intercept): what is the exact sign & moment-shift rule?",
-    "a": "$\\vec{R} = \\sum \\vec{F}$ (invariant).<br>$\\vec{M}_B = \\sum \\vec{M}_A + \\vec{r}_{A/B} \\times \\vec{R}$, where $\\vec{r}_{A/B} = \\vec{r}_A - \\vec{r}_B$ (arrow points <strong>from</strong> new pivot $B$ <strong>to</strong> old point $A$).<br>To eliminate $\\vec{M}$, shift perpendicular distance $d = |M_O| / |R|$ so $\\vec{r} \\times \\vec{R}$ matches $\\vec{M}_O$.",
-    "shield": "bug.final_inversion: Draw the pivot-to-force arrow $\\vec{r}_{\\text{force}} - \\vec{r}_{\\text{pivot}}$ and verify CCW (+) / CW (-) before boxing."
-  },
-  {
     "id": "diffeq.eigen_distinct_real",
     "course": "Diff EQ",
     "mode": "Stale 4/5",
@@ -36,15 +27,6 @@
     "shield": "bug.arithmetic_chain_rush: Group terms by basis vector first and check $e^{At}|_{t=0} = I$ as a 5-second checksum."
   },
   {
-    "id": "statics.2d_equilibrium",
-    "course": "Statics",
-    "mode": "Stale 4/5",
-    "due": "R 88%",
-    "q": "Before writing $\\sum F_x = 0, \\sum F_y = 0, \\sum M_O = 0$ on a 2D rigid body, what is your pivot-selection rule?",
-    "a": "Pick the moment pivot $O$ at the intersection of <strong>at least 2 unknown reaction lines</strong> (e.g., a pin support) so they drop out of $\\sum M_O = 0$, giving a 1-unknown equation immediately.",
-    "shield": "bug.fixed_couple_omission: 2D fixed support blocks 2 translations + 1 rotation $\\implies 3$ unknowns $(F_x, F_y, M)$."
-  },
-  {
     "id": "bug.quality_boundary",
     "course": "Thermo",
     "mode": "Bug Shield",
@@ -53,44 +35,12 @@
     "shield": "Never define $x$ outside $[0, 1]$, and never use $PV=RT$ on saturated/near-dome steam."
   },
   {
-    "id": "bug.two_force_redundancy",
-    "course": "Statics",
-    "mode": "Bug Shield",
-    "q": "You see a frame member pinned at both ends $A$ and $B$. When can you collapse its 4 reaction unknowns into a single axial force $F_{AB}$?",
-    "a": "<strong>Two-Force Member condition:</strong> Pinned at exactly 2 points <strong>AND zero intermediate loads/couples</strong> between $A$ and $B$.<br>Then $\\vec{F}_A$ and $\\vec{F}_B$ must be equal, opposite, and collinear along line $AB$.",
-    "shield": "If there is a pulley, weight, or external force anywhere mid-span, it is NOT a two-force member."
-  },
-  {
     "id": "bug.units_scaling",
     "course": "Thermo",
     "mode": "Bug Shield",
     "q": "What is the mandatory Pre-Compute Unit Normalization before substituting numbers into Thermo First Law or Ideal Gas equations?",
     "a": "Convert upfront: $P \\to \\text{kPa}$, $T \\to \\text{K}$ ($^\\circ\\text{C} + 273.15$), $V \\to \\text{m}^3$ ($1\\text{ L} = 10^{-3}\\text{ m}^3$).<br>Remember: $1\\text{ kPa} \\cdot \\text{m}^3 = 1\\text{ kJ}$. Always tag $\\text{kJ}$ vs $\\text{kJ/kg}$ on every output.",
     "shield": "Check $\\bar{R}/M = R$ ($\\text{kJ}/(\\text{kg}\\cdot\\text{K})$) before multiplying by $m$ vs $n$."
-  },
-  {
-    "id": "statics.truss_joints_vs_sections",
-    "course": "Statics",
-    "mode": "Typology",
-    "q": "Truss problem asks for the force in <strong>just 1 or 2 interior members</strong> of a 12-member truss. Which method, and what is the cut rule?",
-    "a": "<strong>Method of Sections</strong> (do NOT march joint-by-joint).<br>Cut through at most <strong>3 members</strong> including the target member, isolate the simpler half, and take $\\sum M = 0$ at the intersection of the other 2 unknown cut members.",
-    "shield": "Scan for zero-force members first: (1) 2 collinear + 1 non-collinear unloaded joint $\\implies$ 3rd = 0; (2) 2 non-collinear unloaded joint $\\implies$ both = 0."
-  },
-  {
-    "id": "statics.centroids_composite",
-    "course": "Statics",
-    "mode": "Typology",
-    "q": "Composite area with a rectangular plate and a circular cutout: what is the setup blueprint for $\\bar{x}$ and $\\bar{y}$?",
-    "a": "Decompose into primitive shapes with <strong>negative area</strong> for cutouts/holes:<br>$\\bar{x} = \\frac{\\sum \\tilde{x}_i A_i}{\\sum A_i}$, $\\quad \\bar{y} = \\frac{\\sum \\tilde{y}_i A_i}{\\sum A_i}$.<br>Check symmetry axes first—any axis of symmetry forces the centroid onto that axis.",
-    "shield": "Measure every $\\tilde{x}_i, \\tilde{y}_i$ from the SAME global origin (watch semicircle $4r/(3\\pi)$ direction!)."
-  },
-  {
-    "id": "statics.parallel_axis",
-    "course": "Statics",
-    "mode": "Typology",
-    "q": "Why can you NOT shift area moment of inertia $I_x$ directly from axis $A$ to arbitrary axis $B$ using $I_B = I_A + A d^2$?",
-    "a": "The Parallel-Axis Theorem $I = \\bar{I} + A d^2$ <strong>only</strong> works when $\\bar{I}$ is about the <strong>shape's own centroidal axis</strong>!<br>To go from $A$ to $B$, shift $A \\to \\text{centroid}$ (subtract $Ad_A^2$) first, then $\\text{centroid} \\to B$ (add $Ad_B^2$).",
-    "shield": "For composite shapes, compute $\\bar{I}_i + A_i d_i^2$ for each piece about the target axis, subtracting holes."
   },
   {
     "id": "thermo.cv_steady_vs_transient",
@@ -2166,5 +2116,253 @@
     "q": "Heating a saturated mixture in a rigid tank ($v = v_1 = \\text{const}$): how do you tell whether the liquid boils off or the vapor condenses?",
     "a": "Compare $v_1$ to critical $v_c$:<br>• $v_1 > v_c \\implies$ strikes $v_g(P_2) = v_1$ (liquid boils off, $x_2=1$).<br>• $v_1 < v_c \\implies$ strikes $v_f(P_2) = v_1$ (vapor condenses, $x_2=0$).",
     "shield": "bug.quality_boundary: Always check $v_1$ vs $v_c$ before looking up $u_2$ at the new $P_2$."
+  },
+  {
+    "id": "statics.ch2_3d_spherical_vs_cosines",
+    "course": "Statics",
+    "mode": "L3 Boundary",
+    "q": "In 3D, how do coordinate direction angles $(\\theta_x, \\theta_y, \\theta_z)$ differ from spherical projection angles $(\\phi, \\theta)$?",
+    "a": "<strong>Direction angles:</strong> Measured directly to the $+x, +y, +z$ axes, so $\\vec{F} = F(\\cos\\theta_x\\hat{i} + \\cos\\theta_y\\hat{j} + \\cos\\theta_z\\hat{k})$ and $\\sum\\cos^2\\theta_i = 1$.<br><strong>Spherical angles:</strong> Project onto the horizontal plane first ($F_h = F\\sin\\phi$), then split $F_h$ into $x, z$ components using $\\theta$.",
+    "shield": "Never plug spherical $(\\phi, \\theta)$ directly into $\\cos\\theta_x, \\cos\\theta_z$—their cosines do NOT square-sum to 1."
+  },
+  {
+    "id": "statics.ch2_3d_unit_vector",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "A 3D cable pulls from point $A$ toward point $B$ with tension $T$. How do you write $\\vec{T}$ in Cartesian form?",
+    "a": "$\\vec{r}_{B/A} = (x_B - x_A)\\hat{i} + (y_B - y_A)\\hat{j} + (z_B - z_A)\\hat{k}$<br>$\\vec{T} = T\\,\\vec{\\lambda}_{AB} = T\\,\\dfrac{\\vec{r}_{B/A}}{\\|\\vec{r}_{B/A}\\|}$",
+    "shield": "Head minus tail: always subtract the start point $A$ from the target point $B$ so the force points in the pull direction."
+  },
+  {
+    "id": "statics.ch2_particle_max_load",
+    "course": "Statics",
+    "mode": "Typology",
+    "q": "3D particle problem gives maximum tension capacities $T_{\\max}$ for 3 cables and asks for the maximum allowable weight $W$. What is the solving rule?",
+    "a": "Solve all 3 cable tensions symbolically in terms of $W$ (e.g., $T_1 = c_1 W$), compute $W_i = T_{i,\\max} / c_i$ for each cable, and pick the <strong>smallest $W$</strong>.",
+    "shield": "The highest-ratio cable hits $T_{\\max}$ first—picking the largest $W$ snaps that cable."
+  },
+  {
+    "id": "statics.ch3_r_vector_direction",
+    "course": "Statics",
+    "mode": "Bug Shield",
+    "q": "In 3D moments $\\vec{M}_A = \\vec{r} \\times \\vec{F}$, which way does $\\vec{r}$ point, and what is the middle determinant sign?",
+    "a": "$\\vec{r}_{B/A} = \\vec{r}_{\\text{force }(B)} - \\vec{r}_{\\text{pivot }(A)}$ (always <strong>from pivot TO force</strong>).<br>Determinant $\\hat{j}$ term has a leading minus: $-\\big[(r_x F_z) - (r_z F_x)\\big]\\hat{j}$.",
+    "shield": "bug.final_inversion + bug.sign_isolation: Reversing $\\vec{r}$ or dropping the $-\\hat{j}$ bracket flips the entire moment."
+  },
+  {
+    "id": "statics.ch3_moment_about_axis",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "What is the formula for the scalar moment $M_{OL}$ of a force $\\vec{F}$ about a specified 3D axis $OL$?",
+    "a": "$M_{OL} = \\vec{\\lambda}_{OL} \\cdot (\\vec{r}_{B/O} \\times \\vec{F}) = \\det[\\vec{\\lambda}_{OL};\\; \\vec{r}_{B/O};\\; \\vec{F}]$<br>where $\\vec{\\lambda}_{OL}$ is the unit vector along $OL$, $O$ is <strong>any</strong> point on axis $OL$, and $B$ is <strong>any</strong> point on $\\vec{F}$'s line of action.",
+    "shield": "To express the moment as a vector, multiply by the axis unit vector again: $\\vec{M}_{OL} = M_{OL}\\,\\vec{\\lambda}_{OL}$."
+  },
+  {
+    "id": "statics.ch3_couple_free_vector",
+    "course": "Statics",
+    "mode": "L2 Intuition",
+    "q": "Why can an external couple moment $\\vec{M}_C$ be added directly to $\\sum \\vec{M}_O$ anywhere on a rigid body without $\\vec{r} \\times$?",
+    "a": "A couple consists of $\\vec{F}$ and $-\\vec{F}$, whose moments about any point $O$ reduce to $(\\vec{r}_A - \\vec{r}_B) \\times \\vec{F} = \\vec{r}_{A/B} \\times \\vec{F}$, canceling $O$ completely.<br>Thus a couple is a <strong>free vector</strong> with zero net force.",
+    "shield": "Do NOT include external couples inside $\\sum \\vec{F} = \\vec{0}$, and do NOT multiply them by a lever arm."
+  },
+  {
+    "id": "statics.ch3_point_shift_wrench",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "How do you shift a force-couple system $(\\vec{R}, \\vec{M}_A^R)$ from point $A$ to point $B$, and when does a 3D system reduce to a single force vs. a wrench?",
+    "a": "<strong>Point-shift:</strong> $\\vec{R}_B = \\vec{R}_A$ and $\\vec{M}_B^R = \\vec{M}_A^R + \\vec{r}_{A/B} \\times \\vec{R}$ ($\\vec{r}_{A/B} = \\vec{r}_A - \\vec{r}_B$).<br><strong>Single force iff</strong> $\\vec{R} \\cdot \\vec{M}_O^R = 0$ (coplanar, concurrent, or parallel); otherwise it reduces to a <strong>wrench</strong> with collinear couple $M_1 = \\vec{\\lambda}_R \\cdot \\vec{M}_O^R$.",
+    "shield": "Check $\\vec{r}_{A/B}$ direction: from the NEW point $B$ to the OLD point $A$."
+  },
+  {
+    "id": "statics.ch3_line_of_action_intercepts",
+    "course": "Statics",
+    "mode": "Bug Shield",
+    "q": "Given 2D resultant $(R_x, R_y)$ and moment $M_O^R$ at origin $O$, what is the line-of-action equation and its $x$- and $y$-intercepts?",
+    "a": "$x R_y - y R_x = M_O^R$<br>$x_{\\text{int}} = \\dfrac{M_O^R}{R_y}$ (at $y=0$), $\\quad y_{\\text{int}} = -\\dfrac{M_O^R}{R_x}$ (at $x=0$).",
+    "shield": "NEVER drop the minus sign in $y_{\\text{int}} = -M_O^R / R_x$; verify visually that $\\vec{R}$ at that intercept spins with the same sign as $M_O^R$."
+  },
+  {
+    "id": "statics.ch4_improper_constraints",
+    "course": "Statics",
+    "mode": "L3 Boundary",
+    "q": "A 2D rigid body has exactly $r = 3$ support reaction unknowns, yet it is still unstable (improperly constrained). What are the two geometric causes?",
+    "a": "1. All 3 reaction lines of action are <strong>parallel</strong> (cannot resist force perpendicular to them).<br>2. All 3 reaction lines of action are <strong>concurrent</strong> at one point $D$ (cannot resist moment about $D$).",
+    "shield": "Counting $r=3$ is necessary for 2D determinacy, NOT sufficient—always check the geometry of the 3 reaction lines."
+  },
+  {
+    "id": "statics.ch4_fixed_and_slot_supports",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "What are the exact unknown reaction components for (a) a collar on a smooth rod / pin in a smooth slot, and (b) a fixed/clamped 2D support?",
+    "a": "<strong>Collar on smooth rod / pin in slot:</strong> <strong>1 unknown</strong> $N$ perpendicular to the rod or slot.<br><strong>Fixed / clamped support:</strong> <strong>3 unknowns</strong> ($A_x, A_y$, and couple moment $M_A$).",
+    "shield": "bug.fixed_couple_omission: Never omit the reactive couple $M_A$ on a wall weld or cantilever."
+  },
+  {
+    "id": "statics.ch4_two_force_member",
+    "course": "Statics",
+    "mode": "Bug Shield",
+    "q": "When can a structural member between pins $A$ and $B$ be treated as a Two-Force Member (1 axial unknown instead of 4 pin components)?",
+    "a": "Only when it is connected at <strong>exactly 2 points</strong> AND has <strong>zero intermediate loads, couples, or member weight</strong>.<br>Its force acts strictly along the <strong>straight line connecting pins $A$ and $B$</strong>, even if the bar is curved.",
+    "shield": "bug.two_force_redundancy: Failing to collapse a 2-force strut makes a determinate frame look statically indeterminate."
+  },
+  {
+    "id": "statics.ch4_three_force_concurrency",
+    "course": "Statics",
+    "mode": "Typology",
+    "q": "A rigid body is in equilibrium under forces at only 3 points (none parallel), and 2 lines of action are known. What is the geometric shortcut?",
+    "a": "By the <strong>Three-Force Concurrency Theorem</strong>, intersect the 2 known lines at point $D$—the 3rd force's line of action <strong>must also pass through $D$</strong>.<br>Close the 3 forces into a triangle and solve via the <strong>Law of Sines</strong>.",
+    "shield": "Only valid when ALL forces (including weights) reduce to exactly 3 points with zero external couples."
+  },
+  {
+    "id": "statics.ch4_3d_hinge_pair_rule",
+    "course": "Statics",
+    "mode": "L3 Boundary",
+    "q": "How do the reaction unknowns of a 3D hinge or bearing change when used alone vs. in an aligned pair (e.g., two hinges on a door)?",
+    "a": "<strong>Single bearing/hinge:</strong> Exerts radial/axial forces <strong>plus 2 couple moments</strong> (up to 5 unknowns).<br><strong>2+ aligned bearings/hinges:</strong> Assume <strong>zero individual couple moments</strong> (forces only, since the pair resists bending via force couples).",
+    "shield": "Check which bearing is the thrust bearing (adds axial force along shaft) vs. radial-only."
+  },
+  {
+    "id": "statics.ch4_3d_axis_moment_shortcut",
+    "course": "Statics",
+    "mode": "Typology",
+    "q": "In a 3D rigid-body problem with multiple unknown reactions (e.g., ball-and-socket $A$ + bearing $B$) and 1 cable $T$, how do you solve for $T$ in a single equation?",
+    "a": "Take the <strong>moment about axis $AB$</strong>: $\\sum M_{AB} = \\vec{\\lambda}_{AB} \\cdot \\sum(\\vec{r}_{i/A} \\times \\vec{F}_i) = 0$.<br>Every reaction passing through $A$ or $B$ has zero moment about line $AB$, isolating $T$ directly.",
+    "shield": "Check if any couple lies along $AB$; axis $AB$ kills all forces intersecting line $AB$."
+  },
+  {
+    "id": "statics.ch5_centroid_triangle_circle",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "State the local centroid distance $\\bar{y}$ for a (1) triangle, (2) semicircle, and (3) quarter-circle.",
+    "a": "<strong>Triangle:</strong> $\\bar{y} = \\frac{h}{3}$ from the <strong>base</strong> ($\\frac{2}{3}h$ from apex).<br><strong>Semicircle:</strong> $\\bar{y} = \\frac{4r}{3\\pi}$ from the <strong>flat diameter</strong> ($\\bar{x}=0$ on symmetry axis).<br><strong>Quarter-circle:</strong> $\\bar{x} = \\bar{y} = \\frac{4r}{3\\pi}$ measured from the <strong>two flat straight edges</strong>.",
+    "shield": "Watch orientation: $4r/(3\\pi)$ ALWAYS measures away from the straight flat edge, never from the curved arc."
+  },
+  {
+    "id": "statics.ch5_centroid_parabola_sector",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "State area & centroid for a parabolic spandrel ($y = \\frac{h}{b^2}x^2$), a semi-parabola ($y = h(1-\\frac{x^2}{b^2})$), and a circular sector (half-angle $\\alpha$ rad).",
+    "a": "<strong>Parabolic spandrel (under $kx^2$):</strong> $A = \\frac{1}{3}bh$, $\\bar{x} = \\frac{3}{4}b$, $\\bar{y} = \\frac{3}{10}h$.<br><strong>Semi-parabola:</strong> $A = \\frac{2}{3}bh$, $\\bar{x} = \\frac{3}{8}b$, $\\bar{y} = \\frac{2}{5}h$.<br><strong>Circular sector ($\\alpha$ in rad):</strong> $A = \\alpha r^2$, $\\bar{x} = \\dfrac{2r\\sin\\alpha}{3\\alpha}$ along symmetry axis.",
+    "shield": "In the circular sector formula, $\\alpha$ is the HALF-angle in RADIANS (sanity test: $\\alpha = \\pi/2 \\to \\frac{4r}{3\\pi}$)."
+  },
+  {
+    "id": "statics.ch5_composite_cutout_trap",
+    "course": "Statics",
+    "mode": "Bug Shield",
+    "q": "What are the two biggest traps when filling out a 5-column composite centroid table $\\bar{X} = \\frac{\\sum \\bar{x}_i A_i}{\\sum A_i}$?",
+    "a": "1. Cutouts/holes have <strong>negative area $A_i < 0$</strong> in <strong>BOTH</strong> $\\sum A_i$ and $\\sum \\bar{x}_i A_i, \\sum \\bar{y}_i A_i$.<br>2. Measure every $\\bar{x}_i, \\bar{y}_i$ from the <strong>same global origin</strong> (if a triangle apex or quarter-circle arc touches the origin, subtract from the outer edge: e.g., $R - \\frac{4R}{3\\pi}$).",
+    "shield": "Sanity check: final $(\\bar{X}, \\bar{Y})$ must lie near the heavy solid side, shifted AWAY from cutouts."
+  },
+  {
+    "id": "statics.ch5_centroid_integration_strips",
+    "course": "Statics",
+    "mode": "Typology",
+    "q": "When finding $(\\bar{x}, \\bar{y})$ by integration using a vertical strip $dA = (y_{\\text{top}} - y_{\\text{bot}})\\,dx$, what are the strip's centroid coordinates $(x_{\\text{el}}, y_{\\text{el}})$?",
+    "a": "$x_{\\text{el}} = x$, and $y_{\\text{el}} = \\dfrac{y_{\\text{top}} + y_{\\text{bot}}}{2}$ (the midpoint of the vertical strip!).<br>If bounded below by $y=0$, $y_{\\text{el}} = \\frac{y}{2}$, so $\\int y_{\\text{el}}\\,dA = \\int \\frac{1}{2}y^2\\,dx$.",
+    "shield": "Never plug $y_{\\text{el}} = y$ for a vertical strip from $0$ to $y$—the strip's center is halfway up!"
+  },
+  {
+    "id": "statics.ch5_distributed_load_trapezoid",
+    "course": "Statics",
+    "mode": "Typology",
+    "q": "How do you replace a trapezoidal distributed load (height $w_1$ at left, $w_2 > w_1$ at right, length $L$) to find beam support reactions?",
+    "a": "Split it into a <strong>rectangle</strong> + <strong>triangle</strong>:<br>• Rectangle: $W_1 = w_1 L$ at $\\frac{L}{2}$.<br>• Triangle: $W_2 = \\frac{1}{2}(w_2 - w_1)L$ at $\\frac{2}{3}L$ from the short left tip ($\\frac{1}{3}L$ from the tall right end).",
+    "shield": "Never guess a single trapezoid centroid formula from memory—rectangle + triangle takes 5 seconds and cannot fail."
+  },
+  {
+    "id": "statics.ch5_distributed_load_boundary",
+    "course": "Statics",
+    "mode": "L3 Boundary",
+    "q": "When is replacing a distributed load $w(x)$ by its total resultant $W$ at $\\bar{x}$ VALID, and when does it FAIL?",
+    "a": "<strong>Valid:</strong> External rigid-body equilibrium (finding global support reactions on the whole beam).<br><strong>Fails:</strong> Internal forces (Ch 7 beam cuts)—cutting inside $w(x)$ changes the load on $[0, x]$, so you must re-integrate $w$ only up to $x$.",
+    "shield": "Global $W$ preserves external force & moment on the WHOLE beam, not the internal shear/moment distribution."
+  },
+  {
+    "id": "statics.ch6_zero_force_rules",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "State the two Zero-Force Member rules—and why two collinear bars in a straight line (──●──) are NOT zero-force.",
+    "a": "At a joint with <strong>NO external load and NO support reaction</strong>:<br>1. <strong>2 non-collinear</strong> members $\\implies$ <strong>both $= 0$</strong>.<br>2. <strong>3 members (2 collinear + 1 angled)</strong> $\\implies$ <strong>3rd angled member $= 0$</strong> (and the 2 collinear bars carry equal force).<br>Two collinear bars alone simply satisfy $F_1 = F_2$ (can both carry tension/compression).",
+    "shield": "After crossing out a zero-force bar, re-check the joint at its other end for a domino chain reaction!"
+  },
+  {
+    "id": "statics.ch6_zero_force_pin_locality",
+    "course": "Statics",
+    "mode": "L3 Boundary",
+    "q": "In a truss, bar $BC$ connects empty pin $C$ (collinear $AC, CE$) to pin $B$ where an external load $12\\text{ kN}$ acts. Is $BC$ still a zero-force member?",
+    "a": "<strong>Yes ($F_{BC} = 0$).</strong> You test zero-force conditions <strong>locally at each pin</strong>.<br>Pin $C$ has no external load or support touching it, so $\\sum F_y = 0$ at $C$ forces $F_{BC} = 0$ regardless of loads at $B$.",
+    "shield": "Only an external arrow or a support attached directly to THIS pin disqualifies the rule."
+  },
+  {
+    "id": "statics.ch6_joints_tension_convention",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "In Method of Joints (and Sections), which way should you draw unknown member forces, and how do you avoid sign bugs when moving to the next joint?",
+    "a": "Always draw unknown member arrows <strong>pulling AWAY from the joint/cut</strong> (assumed Tension).<br>Result $>0 \\implies$ <strong>(T)</strong>, $<0 \\implies$ <strong>(C)</strong>. Keep the negative sign if you keep the away-arrow at the next joint, or flip arrow inward with positive magnitude.",
+    "shield": "Start at a joint with $\\le 2$ unknowns; use slope triangles $(dx/L, dy/L)$ and solve whichever axis has 1 unknown first."
+  },
+  {
+    "id": "statics.ch6_sections_single_half",
+    "course": "Statics",
+    "mode": "Bug Shield",
+    "q": "After finding global reactions and slicing $\\le 3$ truss members in Method of Sections, what is the critical FBD rule?",
+    "a": "<strong>Discard one half completely</strong> and draw the FBD of <strong>ONLY ONE SIDE</strong> (left OR right—never the whole truss!).<br>The 3 cut forces become external forces on that half; <strong>never pull loads or reactions from the discarded half</strong> into $\\sum M = 0$.",
+    "shield": "Note: Your moment pivot $P$ CAN be a joint located on the discarded side (intersection of 2 cut lines)—just don't include the discarded side's forces!"
+  },
+  {
+    "id": "statics.ch6_sections_parallel_chords",
+    "course": "Statics",
+    "mode": "Typology",
+    "q": "You cut 3 truss members in Method of Sections, and two of them (top & bottom chords) are parallel so they never intersect. How do you solve the diagonal?",
+    "a": "Apply <strong>$\\sum F_y = 0$</strong> (or $\\sum F_\\perp = 0$ perpendicular to the parallel chords) on your isolated cut half.<br>Both parallel chords have zero component in that direction, giving the diagonal in one equation.",
+    "shield": "Then take $\\sum M = 0$ at the joint where the diagonal meets one chord to isolate the other chord directly."
+  },
+  {
+    "id": "statics.ch7_beam_sign_convention",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "What is the standard positive sign convention for internal shear $V$ and bending moment $M$ on a left beam cut ($0 \\to x$) vs. a right cut ($x \\to L$)?",
+    "a": "• <strong>Left segment ($0 \\to x$):</strong> Positive $V$ points <strong>DOWN ($\\downarrow$)</strong>, positive $M$ is <strong>CCW ($\\curvearrowleft$)</strong>.<br>• <strong>Right segment ($x \\to L$):</strong> Positive $V'$ points <strong>UP ($\\uparrow$)</strong>, positive $M'$ is <strong>CW ($\\curvearrowright$)</strong>.<br>Positive $M$ bends the beam into a <strong>smiley face</strong> (concave up).",
+    "shield": "Draw $V \\downarrow, M \\curvearrowleft$ automatically on every left cut so $\\frac{dM}{dx} = V$ always holds."
+  },
+  {
+    "id": "statics.ch7_cut_exclusion_reintegrate",
+    "course": "Statics",
+    "mode": "Bug Shield",
+    "q": "What are the two deadliest mistakes when writing $V(x)$ and $M(x)$ equations via beam sectioning?",
+    "a": "1. <strong>Boundary bleed:</strong> Including loads or couples located at or to the right of the cut $x$.<br>2. <strong>Global resultant trap:</strong> Using the whole-beam lumped $W$ instead of re-integrating $w$ strictly over $[0, x]$ (e.g., UDL gives $w_0 x$ at arm $x/2$).",
+    "shield": "bug.row_ic_transcription: Make a fresh cut interval at EVERY point load, reaction, couple, or $w(x)$ start/end."
+  },
+  {
+    "id": "statics.ch7_calculus_relations",
+    "course": "Statics",
+    "mode": "L1 Recall",
+    "q": "State the differential and integral relations linking downward load $w(x)$, shear $V(x)$, and bending moment $M(x)$.",
+    "a": "$\\dfrac{dV}{dx} = -w(x) \\implies \\Delta V = -\\int_{x_1}^{x_2} w(x)\\,dx = -(\\text{Area under } w)$<br>$\\dfrac{dM}{dx} = V(x) \\implies \\Delta M = \\int_{x_1}^{x_2} V(x)\\,dx = (\\text{Area under } V)$",
+    "shield": "Degree check: $w=0 \\to V$ const, $M$ linear; $w=w_0 \\to V$ linear, $M$ parabolic; $w=kx \\to V$ parabolic, $M$ cubic."
+  },
+  {
+    "id": "statics.ch7_couple_jump_direction",
+    "course": "Statics",
+    "mode": "Bug Shield",
+    "q": "Moving left $\\to$ right on a bending moment ($M$) diagram, which way does $M$ jump at a CW ($\\curvearrowright$) vs. CCW ($\\curvearrowleft$) external couple $M_0$?",
+    "a": "• <strong>Clockwise ($\\curvearrowright$) external couple:</strong> $M$ jumps <strong>UP ($+M_0$)</strong>.<br>• <strong>Counter-clockwise ($\\curvearrowleft$) external couple:</strong> $M$ jumps <strong>DOWN ($-M_0$)</strong>.<br><em>($V$ does not jump at an external couple.)</em>",
+    "shield": "Verify by cutting just past $M_0$: $\\sum M_{\\text{cut}} = M_{\\text{right}} - M_{\\text{left}} - M_{0,\\text{CW}} = 0 \\implies M_{\\text{right}} = M_{\\text{left}} + M_0$."
+  },
+  {
+    "id": "statics.ch7_m_extrema_and_concavity",
+    "course": "Statics",
+    "mode": "L2 Intuition",
+    "q": "Where can $|M|_{\\max}$ occur on a beam, and how does $V(x)$ tell you the concavity of the $M$-diagram?",
+    "a": "Extrema of $M$ occur where <strong>$V(x) = 0$</strong> (or crosses zero at a point load), at <strong>couple jumps</strong>, or at a <strong>fixed wall</strong>.<br>Since $\\frac{d^2 M}{dx^2} = \\frac{dV}{dx} = -w(x)$, a positive downward load ($w>0$) makes $V$ slope down and $M$ <strong>concave down</strong>.",
+    "shield": "Always find exact $x^*$ where $V(x^*) = 0$ (by similar triangles or setting $V(x)=0$) before integrating the $V$ area for $M_{\\max}$."
+  },
+  {
+    "id": "statics.ch7_diagram_closure_check",
+    "course": "Statics",
+    "mode": "L3 Boundary",
+    "q": "What are the mandatory end-closure and derivative checksums for any beam $V/M$ solution?",
+    "a": "1. <strong>Free or pin end:</strong> $M = 0$ (unless an external couple acts right at that end).<br>2. <strong>Fixed wall at $x=0$:</strong> $V(0^+) = R_y$ and $M(0^+)$ matches the wall couple jump (CW $\\to +M_{\\text{wall}}$, CCW $\\to -M_{\\text{wall}}$).<br>3. <strong>Cut-equation checksum:</strong> Verify $\\frac{dM}{dx} = V(x)$ and $\\frac{dV}{dx} = -w(x)$ on every interval.",
+    "shield": "If your $V$ or $M$ diagram fails to close to 0 at the right free/pin end, a support reaction or area sign is wrong!"
   }
 ]
